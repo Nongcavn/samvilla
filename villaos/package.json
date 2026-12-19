@@ -1,0 +1,25 @@
+{
+  "name": "villaos",
+  "version": "1.0.0",
+  "description": "VillaOS: quản lý villa cho nhiều chủ villa trên Cloudflare Workers + D1",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc -p .",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:prod": "wrangler d1 migrations apply DB --remote",
+    "gen:auth-sql": "node scripts/gen-auth-sql.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
+    "better-auth": "^1.7.31",
+    "hono": "^4.13.27"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.176.0"
+  },
+  "private": true,
+  "type": "module"
+}
