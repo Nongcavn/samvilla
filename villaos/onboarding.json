@@ -1,0 +1,1362 @@
+{
+ "schema": "villaos-onboarding",
+ "version": "1.1.0",
+ "updated": "2026-12-19",
+ "lang": "vi",
+ "note": "Nội dung hỏi đáp cho chủ villa mới ở Việt Nam. level \"kiem-chung\": đã đối chiếu văn bản/nguồn ngày checked; \"tham-khao\": kinh nghiệm thực tế và số liệu tham khảo, nên hỏi lại cơ quan địa phương.",
+ "itemShape": {
+  "id": "mã mục",
+  "g": "mã nhóm",
+  "t": "tên",
+  "q": "câu hỏi",
+  "why": "vì sao cần",
+  "f": "[[khoá, nhãn, ví dụ]] ô lưu hồ sơ",
+  "how": "{steps, where, papers, time, cost}",
+  "sam": "ví dụ Sam Villa hoặc null",
+  "tpl": "mẫu soạn sẵn (tuỳ chọn)",
+  "src": "[[tiêu đề, link]] căn cứ (tuỳ chọn)",
+  "checked": "ngày kiểm chứng",
+  "level": "kiem-chung | tham-khao"
+ },
+ "credits": [
+  {
+   "name": "vbc-official/fnb-hotel-homestay-legal-setup",
+   "url": "https://github.com/vbc-official/fnb-hotel-homestay-legal-setup",
+   "license": "MIT",
+   "used": "thứ tự pháp lý, ATTP, cấm chung cư, không tự gắn sao, giờ khai báo lưu trú"
+  },
+  {
+   "name": "Meghatomar182004/SafeStay",
+   "url": "https://github.com/Meghatomar182004/SafeStay",
+   "used": "ý tưởng checklist an toàn cho khách"
+  }
+ ],
+ "groups": [
+  {
+   "id": "pl",
+   "n": "Pháp lý",
+   "c": "var(--red)"
+  },
+  {
+   "id": "vl",
+   "n": "Villa",
+   "c": "var(--blue)"
+  },
+  {
+   "id": "gi",
+   "n": "Giá",
+   "c": "var(--amber)"
+  },
+  {
+   "id": "kb",
+   "n": "Kênh bán",
+   "c": "var(--green)"
+  },
+  {
+   "id": "vh",
+   "n": "Vận hành",
+   "c": "var(--purple)"
+  },
+  {
+   "id": "tc",
+   "n": "Tài chính",
+   "c": "var(--teal)"
+  }
+ ],
+ "items": [
+  {
+   "id": "dkkd",
+   "g": "pl",
+   "t": "Đăng ký hộ kinh doanh",
+   "q": "Villa đã đăng ký hộ kinh doanh (hoặc công ty) với ngành nghề lưu trú chưa?",
+   "why": "Đây là \"giấy khai sinh\" của việc kinh doanh. Không có nó thì không xin được giấy an ninh trật tự, không lên Agoda/Booking dạng doanh nghiệp được và có thể bị phạt khi đoàn kiểm tra tới. Với 1 villa, đăng ký hộ kinh doanh là đủ, đơn giản hơn lập công ty.",
+   "f": [
+    [
+     "ten",
+     "Tên hộ kinh doanh",
+     "Hộ kinh doanh Sam Villa"
+    ],
+    [
+     "so",
+     "Mã số hộ kinh doanh / mã số thuế",
+     ""
+    ],
+    [
+     "ngay",
+     "Ngày cấp",
+     ""
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Kiểm tra trước khi đầu tư: căn hộ chung cư để ở không được dùng làm dịch vụ lưu trú; nếu thuê lại nhà thì hợp đồng thuê phải cho phép kinh doanh lưu trú.",
+     "Chọn tên hộ kinh doanh (không trùng tên hộ khác trong cùng xã/phường).",
+     "Ghi ngành nghề: 5510 – Dịch vụ lưu trú ngắn ngày. Nếu bán thêm BBQ, ăn sáng thì ghi thêm 5610 – Nhà hàng và dịch vụ ăn uống.",
+     "Điền Giấy đề nghị đăng ký hộ kinh doanh, nộp trực tuyến trên Cổng Dịch vụ công quốc gia hoặc nộp trực tiếp.",
+     "Nhận giấy chứng nhận, đồng thời đó cũng là mã số thuế của hộ."
+    ],
+    "where": "Bộ phận một cửa của UBND xã/phường nơi đặt villa (từ 1/7/2025 không còn cấp huyện), hoặc dichvucong.gov.vn",
+    "papers": [
+     "Giấy đề nghị đăng ký hộ kinh doanh",
+     "CCCD của chủ hộ",
+     "Giấy tờ nhà đất hoặc hợp đồng thuê villa (nếu không phải nhà mình)",
+     "Biên bản họp nhóm nếu nhiều người cùng góp"
+    ],
+    "time": "Khoảng 3 ngày làm việc",
+    "cost": "Lệ phí đăng ký khoảng 50.000–100.000đ tuỳ tỉnh (nộp online thường được miễn hoặc giảm). Từ 1/1/2026 đã bỏ lệ phí môn bài."
+   },
+   "sam": "Sam Villa đăng ký hộ kinh doanh, ngành 5510 (lưu trú) để bán trên Airbnb, Agoda và khách trực tiếp.",
+   "src": [
+    [
+     "Luật Du lịch 2017",
+     "https://thuvienphapluat.vn"
+    ],
+    [
+     "Thuế hộ kinh doanh 2026: bỏ khoán, ngưỡng 1 tỷ",
+     "https://luatdanviet.com.vn/thue-ho-kinh-doanh-2026/"
+    ],
+    [
+     "Bộ kỹ năng pháp lý lưu trú vbc-official (GitHub, MIT)",
+     "https://github.com/vbc-official/fnb-hotel-homestay-legal-setup"
+    ]
+   ],
+   "checked": "2026-12-19",
+   "level": "kiem-chung"
+  },
+  {
+   "id": "antt",
+   "g": "pl",
+   "t": "Giấy chứng nhận an ninh trật tự",
+   "q": "Villa đã có Giấy chứng nhận đủ điều kiện về an ninh, trật tự chưa?",
+   "why": "Kinh doanh lưu trú là ngành có điều kiện về an ninh trật tự. Từ 15/11/2026 áp dụng Nghị định 392/2026 (sửa Nghị định 96/2016): villa từ 29 phòng trở xuống do Công an xã/phường cấp giấy. Đón khách khi chưa có giấy có thể bị phạt nặng. Giấy cấp một lần, không có thời hạn.",
+   "f": [
+    [
+     "so",
+     "Số giấy chứng nhận",
+     ""
+    ],
+    [
+     "ngay",
+     "Ngày cấp",
+     ""
+    ],
+    [
+     "noi",
+     "Nơi cấp",
+     "Công an xã/phường …"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Làm xong đăng ký hộ kinh doanh và phần PCCC trước (hồ sơ cần biên bản kiểm tra PCCC).",
+     "Người đứng tên chịu trách nhiệm an ninh trật tự không được thuộc diện bị cấm (đang bị truy tố, quản chế, nghiện ma tuý…).",
+     "Khai trực tuyến trên Cổng Dịch vụ công Bộ Công an hoặc nộp tại Công an xã/phường; công an có thể xuống kiểm tra villa.",
+     "Trong 5 ngày kể từ khi bắt đầu đón khách: gửi thông báo hoạt động cho Công an xã/phường.",
+     "Khi đã hoạt động: mở sổ quản lý, báo cáo định kỳ theo quý, hướng dẫn người làm về an ninh trật tự."
+    ],
+    "where": "Công an xã/phường nơi đặt villa (cơ sở từ 29 phòng trở xuống); nộp online tại dichvucong.bocongan.gov.vn",
+    "papers": [
+     "Văn bản đề nghị cấp giấy chứng nhận (mẫu của Bộ Công an)",
+     "Bản sao giấy đăng ký hộ kinh doanh",
+     "Biên bản kiểm tra PCCC của cơ quan có thẩm quyền",
+     "Bản khai lý lịch + phiếu lý lịch tư pháp của người đứng tên"
+    ],
+    "time": "Khoảng 5 ngày làm việc kể từ khi đủ hồ sơ",
+    "cost": "Có lệ phí thẩm định (tham khảo khoảng 300.000đ, hỏi công an nơi nộp)"
+   },
+   "sam": "Sam Villa có giấy ANTT và để bản sao trong tủ hồ sơ ở villa, phòng khi có đoàn kiểm tra.",
+   "src": [
+    [
+     "Nghị định 392/2026/NĐ-CP (hiệu lực 15/11/2026)",
+     "https://luatvietnam.vn/linh-vuc-khac/6-diem-moi-nghi-dinh-392-2026-nd-cp-ve-dieu-kien-kinh-doanh-an-ninh-trat-tu-883-114928-article.html"
+    ],
+    [
+     "Điều kiện ANTT với cơ sở lưu trú từ 15/11/2026",
+     "https://luatvietnam.vn/linh-vuc-khac/tu-15-11-2026-doanh-nghiep-kinh-doanh-dich-vu-luu-tru-phai-dap-ung-nhung-dieu-kien-gi-ve-an-ninh-trat-tu-883-115568-article.html"
+    ],
+    [
+     "Nghị định 96/2016 (sửa bởi NĐ 56/2023)",
+     "https://luatvietnam.vn/dau-tu/nghi-dinh-56-2023-nd-cp-sua-nghi-dinh-96-2016-nd-cp-99-2016-nd-cp-137-2020-nd-cp-261145-d1.html"
+    ]
+   ],
+   "checked": "2026-12-19",
+   "level": "kiem-chung"
+  },
+  {
+   "id": "pccc",
+   "g": "pl",
+   "t": "Phòng cháy chữa cháy",
+   "q": "Villa đã trang bị đủ phòng cháy chữa cháy chưa (bình chữa cháy, đèn thoát hiểm, sơ đồ thoát nạn)?",
+   "why": "An toàn cho khách là trên hết, và hồ sơ an ninh trật tự bắt buộc có biên bản kiểm tra PCCC. Theo Phụ lục I Nghị định 105/2025, cơ sở lưu trú cao từ 2 tầng hoặc tổng diện tích sàn từ 50 m² trở lên thuộc diện quản lý PCCC, nên gần như villa nào cũng thuộc diện này.",
+   "f": [
+    [
+     "binh",
+     "Số bình chữa cháy và vị trí",
+     "4 bình bột, mỗi tầng 1 + bếp"
+    ],
+    [
+     "khac",
+     "Thiết bị khác",
+     "đèn exit, báo khói, búa thoát hiểm"
+    ],
+    [
+     "phuongan",
+     "Đã có phương án chữa cháy / niêm yết nội quy?",
+     "Có"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Mua bình chữa cháy: mỗi tầng ít nhất 1–2 bình (bột ABC 4kg hoặc CO2), bếp 1 bình riêng, đặt nơi dễ thấy, dễ lấy.",
+     "Lắp đèn chỉ dẫn thoát nạn (EXIT) và đèn chiếu sáng sự cố ở cầu thang, hành lang.",
+     "Lắp đầu báo khói độc lập ở phòng ngủ và bếp (loại dùng pin, rẻ, không cần đi dây).",
+     "Dán nội quy PCCC, tiêu lệnh chữa cháy và sơ đồ thoát nạn ở cửa mỗi phòng.",
+     "Lập hồ sơ quản lý PCCC và phương án chữa cháy của cơ sở, rồi đề nghị công an PCCC/công an xã kiểm tra để có biên bản (dùng cho hồ sơ an ninh trật tự).",
+     "Đảm bảo không khoá chết lối thoát; ban công/cửa sổ tầng trên không bịt kín bằng khung sắt."
+    ],
+    "where": "Mua thiết bị ở cửa hàng PCCC có tem kiểm định; hỏi Phòng Cảnh sát PCCC & CNCH Công an tỉnh hoặc công an xã/phường về hồ sơ và lịch kiểm tra",
+    "papers": [
+     "Hoá đơn mua thiết bị có tem kiểm định",
+     "Hồ sơ quản lý PCCC và phương án chữa cháy",
+     "Biên bản kiểm tra PCCC của công an",
+     "Sổ theo dõi kiểm tra định kỳ"
+    ],
+    "time": "1–3 ngày để mua lắp; phương án 1 tuần",
+    "cost": "Tham khảo: bình bột 4kg ~250–350k/bình, đèn exit ~150–300k, báo khói độc lập ~200–400k/cái. Villa 5 phòng khoảng 3–6 triệu"
+   },
+   "sam": "Sam Villa đặt bình chữa cháy ở từng tầng và bếp, có sơ đồ thoát nạn. Khu BBQ ngoài trời có bình riêng.",
+   "src": [
+    [
+     "Nghị định 105/2025/NĐ-CP",
+     "https://luatvietnam.vn/tin-van-ban-moi/da-co-nghi-dinh-105-2025-nd-cp-quy-dinh-chi-tiet-luat-pccc-va-cuu-nan-cuu-ho-186-102184-article.html"
+    ],
+    [
+     "Phụ lục I Nghị định 105/2025 (danh mục cơ sở quản lý PCCC)",
+     "https://pccc.vn/danh-muc-co-so-thuoc-dien-quan-ly-ve-pccc/"
+    ]
+   ],
+   "checked": "2026-12-19",
+   "level": "kiem-chung"
+  },
+  {
+   "id": "dulich",
+   "g": "pl",
+   "t": "Thông báo Sở Du lịch",
+   "q": "Villa đã gửi thông báo đủ điều kiện kinh doanh lưu trú du lịch cho Sở (Văn hoá, Thể thao và) Du lịch chưa?",
+   "why": "Theo Luật Du lịch, cơ sở lưu trú phải thông báo cho cơ quan du lịch cấp tỉnh trước khi đón khách (thường chậm nhất 15 ngày). Đây là bước nhiều chủ villa mới bỏ sót. Villa cho thuê nguyên căn thuộc loại \"biệt thự du lịch\".",
+   "f": [
+    [
+     "ngay",
+     "Ngày gửi thông báo",
+     ""
+    ],
+    [
+     "loai",
+     "Loại hình đăng ký",
+     "Biệt thự du lịch"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Chuẩn bị văn bản thông báo: tên, loại hình (biệt thự du lịch), quy mô (số phòng, giường), địa chỉ, người đại diện, dịch vụ kèm theo và cam kết đủ điều kiện.",
+     "Tự rà điều kiện tối thiểu: giường, đệm, chăn gối, khăn; có người trực hoặc số điện thoại trực 24/24; khu tiếp khách, phòng ngủ, bếp, phòng tắm, vệ sinh.",
+     "Gửi qua Cổng dịch vụ công của tỉnh hoặc nộp tại Sở, chậm nhất 15 ngày trước ngày đón khách.",
+     "Sở có thể xuống kiểm tra; kết quả gửi bằng văn bản trong 7 ngày làm việc sau khi kiểm tra. Chưa đạt thì bổ sung rồi thông báo lại.",
+     "Không tự ghi \"3 sao, 4 sao\" trên biển hay trên Agoda/Airbnb khi chưa được Sở công nhận hạng (xếp hạng là tự nguyện)."
+    ],
+    "where": "Sở Văn hoá, Thể thao và Du lịch (hoặc Sở Du lịch) tỉnh/thành nơi đặt villa",
+    "papers": [
+     "Văn bản thông báo",
+     "Bản sao đăng ký hộ kinh doanh"
+    ],
+    "time": "Gửi trước ngày đón khách ít nhất 15 ngày",
+    "cost": "Không mất phí"
+   },
+   "sam": "Sam Villa khai loại hình biệt thự du lịch, 5 phòng ngủ, 6 giường King, tối đa 12 người lớn + 4 trẻ em.",
+   "tpl": "THÔNG BÁO ĐÁP ỨNG ĐIỀU KIỆN KINH DOANH DỊCH VỤ LƯU TRÚ DU LỊCH\nKính gửi: Sở Văn hoá, Thể thao và Du lịch tỉnh/thành …\nTên cơ sở: …\nĐịa chỉ: …\nLoại hình: Biệt thự du lịch\nChủ hộ kinh doanh: … – Mã số HKD: …\nQuy mô: … phòng ngủ, … giường, tối đa … khách\nDịch vụ kèm theo: hồ bơi, BBQ, ăn sáng …\nCơ sở cam kết đáp ứng đủ điều kiện tối thiểu theo quy định và bắt đầu đón khách từ ngày …\nNgười đại diện (ký, ghi rõ họ tên)",
+   "src": [
+    [
+     "Kinh doanh biệt thự du lịch: điều kiện và thông báo",
+     "https://thuvienphapluat.vn/phap-luat-doanh-nghiep/giai-doan/kinh-doanh-biet-thu-du-lich-trong-nganh-nghe-dau-tu-kinh-doanh-co-dieu-kien/5174.html"
+    ],
+    [
+     "Bộ kỹ năng pháp lý lưu trú vbc-official (GitHub, MIT)",
+     "https://github.com/vbc-official/fnb-hotel-homestay-legal-setup"
+    ]
+   ],
+   "checked": "2026-12-19",
+   "level": "kiem-chung"
+  },
+  {
+   "id": "luutru",
+   "g": "pl",
+   "t": "Khai báo lưu trú cho khách",
+   "q": "Anh/chị đã có tài khoản khai báo lưu trú khách với công an chưa?",
+   "why": "Mỗi lượt khách đều phải thông báo lưu trú cho công an trước 23 giờ cùng ngày (khách đến sau 23 giờ thì trước 8 giờ sáng hôm sau); khách nước ngoài khai tạm trú riêng. Từ 15/12/2025 (Nghị định 282/2025) phạt cá nhân 2–4 triệu nếu bỏ sót 1–3 khách Việt, 8–12 triệu nếu từ 9 khách; khách nước ngoài 3–5 triệu (1–3 người) đến 15–20 triệu (từ 9 người). Tổ chức bị phạt gấp đôi.",
+   "f": [
+    [
+     "app",
+     "Khai báo bằng ứng dụng gì",
+     "ASM / VNeID / trang xuất nhập cảnh"
+    ],
+    [
+     "tk",
+     "Tài khoản cơ sở",
+     ""
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Đến công an xã/phường (mang giấy ĐKKD, giấy ANTT) để được cấp tài khoản cơ sở lưu trú, hoặc đăng ký trên ứng dụng công an tỉnh đang dùng (ASM, VNeID…).",
+     "Khách nước ngoài: khai báo tạm trú qua trang của Cục Quản lý xuất nhập cảnh (cần tài khoản cơ sở riêng).",
+     "Mỗi lượt khách: kiểm tra một trong các giấy tờ Căn cước/CCCD, hộ chiếu, thẻ tạm trú/thường trú hoặc giấy tờ có ảnh do nhà nước cấp. Khách không có giấy tờ: vẫn cho ở nhưng báo ngay cho công an xã/phường.",
+     "Khai trước 23 giờ ngày khách đến (đến sau 23 giờ thì trước 8 giờ sáng hôm sau).",
+     "Lưu thông tin khách ít nhất 36 tháng (theo Nghị định 392/2026), giữ kín, không chia sẻ cho ai."
+    ],
+    "where": "Công an xã/phường nơi đặt villa",
+    "papers": [
+     "Giấy ĐKKD",
+     "Giấy ANTT",
+     "CCCD chủ cơ sở"
+    ],
+    "time": "Cấp tài khoản trong ngày đến vài ngày",
+    "cost": "Không mất phí"
+   },
+   "sam": "Sam Villa khai qua app ASM. Khách tự check-in bằng mã cửa thì được nhắn trước để gửi ảnh CCCD/hộ chiếu: khách Việt qua Zalo, khách nước ngoài qua WhatsApp, khách Airbnb qua tin nhắn Airbnb.",
+   "tpl": "Chào anh/chị, để villa làm thủ tục khai báo lưu trú với công an theo quy định, anh/chị vui lòng gửi giúp ảnh Căn cước/CCCD hoặc hộ chiếu của tất cả khách trước giờ nhận phòng nhé. Thông tin chỉ dùng để khai báo lưu trú và được giữ bảo mật. Cảm ơn anh/chị!",
+   "src": [
+    [
+     "Nghị định 282/2025: phạt không thông báo lưu trú",
+     "https://trolyluat.vn/bai-viet/tu-15122025-nha-nghi-khach-san-khong-khai-bao-luu-tru-bi-phat-bao-nhieu-3677"
+    ],
+    [
+     "Nghị định 282/2025: phạt không khai tạm trú người nước ngoài",
+     "https://lsvn.vn/nha-nghi-khach-san-khong-khai-bao-tam-tru-cho-khach-nuoc-ngoai-se-bi-phat-toi-20-trieu-dong-a166232.html"
+    ],
+    [
+     "Nghị định 392/2026/NĐ-CP (hiệu lực 15/11/2026)",
+     "https://luatvietnam.vn/linh-vuc-khac/6-diem-moi-nghi-dinh-392-2026-nd-cp-ve-dieu-kien-kinh-doanh-an-ninh-trat-tu-883-114928-article.html"
+    ]
+   ],
+   "checked": "2026-12-19",
+   "level": "kiem-chung"
+  },
+  {
+   "id": "attp",
+   "g": "pl",
+   "t": "An toàn thực phẩm (nếu bán đồ ăn)",
+   "q": "Villa có nấu ăn bán cho khách (BBQ, ăn sáng) không? Nếu có, đã ký cam kết an toàn thực phẩm chưa?",
+   "why": "Nấu ăn bán cho khách là kinh doanh dịch vụ ăn uống, phải bảo đảm an toàn thực phẩm. Hộ kinh doanh nhỏ lẻ thường không phải xin Giấy chứng nhận cơ sở đủ điều kiện ATTP, chỉ cần ký bản cam kết với UBND xã/phường. Nếu villa không bán đồ ăn thì bấm \"Không áp dụng\".",
+   "f": [
+    [
+     "cachlam",
+     "Ai nấu",
+     "Nhà tự nấu / thuê bếp ngoài"
+    ],
+    [
+     "camket",
+     "Đã ký cam kết ATTP?",
+     "Có, ngày …"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Hỏi bộ phận một cửa UBND xã/phường: villa thuộc diện ký cam kết hay phải xin giấy chứng nhận ATTP.",
+     "Ký bản cam kết bảo đảm an toàn thực phẩm theo mẫu của xã/phường.",
+     "Người nấu khám sức khoẻ và có xác nhận kiến thức ATTP.",
+     "Mua nguyên liệu nơi có nguồn gốc rõ ràng, giữ hoá đơn; tủ lạnh tách đồ sống và chín.",
+     "Nếu thuê bếp ngoài nấu rồi mang tới: bếp đó phải có giấy ATTP, villa giữ bản sao.",
+     "Khi đăng ký hộ kinh doanh, ghi thêm ngành 5610 (nhà hàng, ăn uống)."
+    ],
+    "where": "UBND xã/phường nơi đặt villa",
+    "papers": [
+     "Bản cam kết bảo đảm ATTP",
+     "Giấy khám sức khoẻ người nấu",
+     "Hoá đơn mua nguyên liệu"
+    ],
+    "time": "1–3 ngày",
+    "cost": "Ký cam kết không mất phí; khám sức khoẻ tham khảo vài trăm nghìn/người"
+   },
+   "sam": "Sam Villa bán BBQ và ăn sáng, khách đặt trước ít nhất 1 ngày để chủ động nguyên liệu.",
+   "src": [
+    [
+     "Các trường hợp không cần giấy ATTP (NĐ 15/2018)",
+     "https://vanluat.vn/10-doi-tuong-khong-can-xin-giay-attp-ban-co-thuoc-dien-nay-22290.html"
+    ],
+    [
+     "Bộ kỹ năng pháp lý lưu trú vbc-official (GitHub, MIT)",
+     "https://github.com/vbc-official/fnb-hotel-homestay-legal-setup"
+    ]
+   ],
+   "checked": "2026-12-19",
+   "level": "kiem-chung"
+  },
+  {
+   "id": "ten",
+   "g": "vl",
+   "t": "Tên, địa chỉ, vị trí",
+   "q": "Villa của anh/chị tên là gì, ở địa chỉ nào?",
+   "why": "Tên và địa chỉ dùng cho mọi kênh bán, giấy tờ và để khách tìm đường. Một cái tên dễ nhớ, dễ gõ giúp khách tìm lại villa trên Google.",
+   "f": [
+    [
+     "ten",
+     "Tên villa",
+     "Sam Villa Riverside"
+    ],
+    [
+     "dc",
+     "Địa chỉ",
+     ""
+    ],
+    [
+     "map",
+     "Link Google Maps (nếu có)",
+     "https://maps.app.goo.gl/…"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Chọn tên ngắn 2–3 chữ, có chữ \"Villa\", gắn với điểm đặc biệt (sông, biển, đồi…).",
+     "Gõ thử tên trên Google, Airbnb, Agoda xem có villa nào trùng không.",
+     "Ghi địa chỉ đầy đủ theo tên xã/phường mới sau sáp nhập.",
+     "Mở Google Maps, nhấn giữ đúng vị trí cổng villa để lấy toạ độ chính xác."
+    ],
+    "where": "Tự làm",
+    "papers": [],
+    "time": "15 phút",
+    "cost": "Miễn phí"
+   },
+   "sam": "Sam Villa Riverside: tên gắn với vị trí ven sông, dùng thống nhất trên Airbnb, Agoda, Google Maps và trang đặt phòng riêng.",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "phong",
+   "g": "vl",
+   "t": "Phòng ngủ và sức chứa",
+   "q": "Villa có mấy phòng ngủ, bao nhiêu giường, tối đa bao nhiêu khách?",
+   "why": "Đây là con số khách hỏi đầu tiên, và quyết định giá, phụ thu người thêm, số khăn chăn cần chuẩn bị.",
+   "f": [
+    [
+     "pn",
+     "Số phòng ngủ",
+     "5"
+    ],
+    [
+     "giuong",
+     "Giường",
+     "6 giường King"
+    ],
+    [
+     "max",
+     "Sức chứa tối đa",
+     "12 người lớn + 4 trẻ em"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Đếm phòng ngủ và loại giường từng phòng (King 1m8, Queen 1m6, giường đơn).",
+     "Sức chứa chuẩn = 2 người/giường đôi. Sức chứa tối đa = chuẩn + đệm phụ/sofa bed.",
+     "Quyết định có nhận trẻ em miễn phí đến mấy tuổi.",
+     "Ghi rõ không nhận đoàn quá đông để tránh tiệc ồn ào, hư hỏng."
+    ],
+    "where": "Tự làm",
+    "papers": [],
+    "time": "15 phút",
+    "cost": "Miễn phí"
+   },
+   "sam": "Sam Villa: 5 phòng ngủ, 6 giường King, tối đa 12 người lớn + 4 trẻ em dưới 8 tuổi. Không nhận đoàn 20–30 người.",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "tienich",
+   "g": "vl",
+   "t": "Tiện ích",
+   "q": "Villa có những tiện ích gì (hồ bơi, bếp, BBQ, karaoke, wifi…)?",
+   "why": "Tiện ích là lý do khách chọn villa thay vì khách sạn. Liệt kê đủ giúp lọc tìm kiếm trên Airbnb/Agoda đưa villa lên trước.",
+   "f": [
+    [
+     "ds",
+     "Danh sách tiện ích",
+     "Hồ bơi, bếp đầy đủ, BBQ, xông hơi, wifi, chỗ đậu ô tô"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Đi một vòng villa, ghi lại mọi thứ khách dùng được: hồ bơi, bếp, lò nướng, máy giặt, xông hơi, karaoke, khu vui chơi trẻ em, chỗ đậu xe.",
+     "Kiểm tra wifi đủ mạnh ở mọi phòng (khách hay chê nhất).",
+     "Đánh dấu tiện ích tính thêm phí, ví dụ karaoke, than BBQ."
+    ],
+    "where": "Tự làm",
+    "papers": [],
+    "time": "30 phút",
+    "cost": "Miễn phí"
+   },
+   "sam": "Sam Villa: hồ bơi sân vườn, bếp, khu BBQ, xông hơi, phòng khách lớn, khu cho trẻ em, sân thượng.",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "anh",
+   "g": "vl",
+   "t": "Bộ ảnh villa",
+   "q": "Anh/chị đã có bộ ảnh đẹp của villa chưa (khoảng 15–25 ảnh)?",
+   "why": "Khách quyết định đặt hay không trong vài giây đầu, chủ yếu nhờ ảnh. Ảnh sáng, rộng, đúng thực tế là khoản đầu tư hiệu quả nhất.",
+   "f": [
+    [
+     "link",
+     "Link thư mục ảnh",
+     "Google Drive / Google Photos"
+    ],
+    [
+     "bia",
+     "Ảnh đẹp nhất làm ảnh bìa",
+     "Hồ bơi lúc hoàng hôn"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Dọn villa như ngày đón khách: giường căng, bật hết đèn, mở rèm.",
+     "Chụp ngang, giờ nắng đẹp (8–10h sáng) và một bộ buổi tối có đèn.",
+     "Mỗi phòng 2–3 ảnh từ góc phòng chụp chéo; thêm hồ bơi, sân vườn, bếp, phòng tắm, khu BBQ, view xung quanh.",
+     "Chọn 1 ảnh \"đinh\" làm ảnh bìa (thường là hồ bơi).",
+     "Nếu có ngân sách, thuê thợ chụp kiến trúc/khách sạn."
+    ],
+    "where": "Tự chụp bằng điện thoại đời mới hoặc thuê thợ",
+    "papers": [],
+    "time": "1 buổi",
+    "cost": "Tự chụp: miễn phí. Thuê thợ: khoảng 1,5–4 triệu"
+   },
+   "sam": "Sam Villa có 16 ảnh, ảnh hồ bơi làm bìa, dùng chung cho trang đặt phòng riêng và các kênh.",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "noiquy",
+   "g": "vl",
+   "t": "Nội quy nhà",
+   "q": "Villa đã có nội quy cho khách chưa (giờ nhận trả phòng, giữ yên lặng, hút thuốc, thú cưng)?",
+   "why": "Nội quy rõ từ đầu giúp tránh tranh cãi, hư hỏng và phàn nàn từ hàng xóm. Các kênh bán đều yêu cầu điền phần này.",
+   "f": [
+    [
+     "gio",
+     "Giờ nhận / trả phòng",
+     "14:00 / 11:00"
+    ],
+    [
+     "nq",
+     "Các quy định chính",
+     "Yên lặng sau 22h, không hút thuốc trong nhà, không thú cưng"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Chốt giờ nhận phòng và trả phòng.",
+     "Quy định giờ yên lặng, hút thuốc, thú cưng, tiệc tùng, khách đến chơi.",
+     "Ghi yêu cầu xuất trình CCCD/hộ chiếu khi nhận phòng.",
+     "In nội quy đặt ở phòng khách và gửi cho khách trước khi đến."
+    ],
+    "where": "Tự làm (có mẫu bên dưới)",
+    "papers": [],
+    "time": "30 phút",
+    "cost": "Miễn phí"
+   },
+   "sam": "Sam Villa: nhận phòng 14:00, trả 11:00; yên lặng sau 22:00; không hút thuốc trong nhà; không thú cưng; xuất trình CCCD/hộ chiếu.",
+   "tpl": "NỘI QUY VILLA\n1. Nhận phòng từ 14:00, trả phòng trước 11:00.\n2. Giữ yên lặng sau 22:00.\n3. Không hút thuốc trong nhà, chỉ hút ở khu vực ngoài trời.\n4. Không mang thú cưng.\n5. Xuất trình CCCD/hộ chiếu của tất cả khách khi nhận phòng.\n6. Giữ gìn tài sản, đồ hư hỏng sẽ được trừ vào tiền cọc.\n7. Không tổ chức tiệc đông người khi chưa báo trước.\nCảm ơn quý khách!",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "doban",
+   "g": "vl",
+   "t": "Đồ dùng cho khách",
+   "q": "Villa đã chuẩn bị đủ đồ dùng cho khách chưa (chăn ga, khăn, đồ vệ sinh cá nhân, đồ bếp)?",
+   "why": "Đồ vải phải thay mới mỗi lượt khách, nên cần ít nhất 2–3 bộ cho mỗi giường để kịp giặt. Thiếu khăn hay giấy vệ sinh là lý do số 1 bị đánh giá thấp.",
+   "f": [
+    [
+     "bo",
+     "Số bộ chăn ga / giường",
+     "3 bộ"
+    ],
+    [
+     "khac",
+     "Đồ khác đã có",
+     "khăn tắm, dầu gội, bàn chải, giấy vệ sinh, nồi chảo"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Mỗi giường: 3 bộ ga gối chăn (1 đang dùng, 1 đang giặt, 1 dự phòng).",
+     "Mỗi khách: 1 khăn tắm + 1 khăn mặt; thêm khăn hồ bơi nếu có hồ bơi.",
+     "Đồ vệ sinh: dầu gội, sữa tắm, bàn chải, kem đánh răng, giấy vệ sinh, máy sấy tóc.",
+     "Bếp: nồi, chảo, bát đĩa đủ cho số khách tối đa, ấm siêu tốc, dao thớt.",
+     "Lập danh sách kiểm kê để đếm lại sau mỗi lượt khách."
+    ],
+    "where": "Chợ đầu mối, cửa hàng đồ khách sạn, Shopee/Lazada",
+    "papers": [],
+    "time": "2–3 ngày",
+    "cost": "Villa 5 phòng tham khảo 15–30 triệu cho bộ đầu tiên"
+   },
+   "sam": "Sam Villa thay đồ vải mỗi lượt khách, đội dọn phòng kiểm tra đồ sau mỗi lần trả phòng.",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "antoan",
+   "g": "vl",
+   "t": "An toàn cho khách (hồ bơi, sơ cứu)",
+   "q": "Villa đã có biển báo hồ bơi, phao cứu sinh và tủ thuốc sơ cứu chưa?",
+   "why": "Villa có hồ bơi thì đuối nước, nhất là trẻ em, là rủi ro lớn nhất. Một tai nạn có thể mất cả villa. Chuẩn bị vài món rẻ tiền giúp giảm rủi ro và cho thấy chủ có trách nhiệm.",
+   "f": [
+    [
+     "hoboi",
+     "Thiết bị an toàn hồ bơi",
+     "Biển độ sâu, phao, sào cứu hộ"
+    ],
+    [
+     "socuu",
+     "Tủ thuốc sơ cứu để ở đâu",
+     "Bếp"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Dán biển: độ sâu hồ bơi, \"Không có nhân viên cứu hộ\", \"Trẻ em phải có người lớn đi kèm\", giờ sử dụng hồ bơi.",
+     "Để sẵn phao tròn hoặc sào cứu hộ cạnh hồ; khách có trẻ nhỏ thì nhắc rào/khoá lối ra hồ bơi.",
+     "Tủ thuốc sơ cứu: băng gạc, cồn, thuốc hạ sốt, kem trị bỏng, thuốc chống dị ứng.",
+     "Lát chống trơn hoặc thảm ở thành hồ, phòng tắm; đèn sân vườn đủ sáng ban đêm.",
+     "Dán số khẩn cấp (113, 114, 115), địa chỉ villa và bệnh viện gần nhất ở bếp.",
+     "Camera chỉ đặt ngoài trời, ghi rõ trong mô tả cho khách biết; tuyệt đối không đặt trong phòng."
+    ],
+    "where": "Cửa hàng thiết bị hồ bơi, nhà thuốc, Shopee",
+    "papers": [],
+    "time": "1 ngày",
+    "cost": "Tham khảo 1–3 triệu (biển báo, phao, sào, tủ thuốc)"
+   },
+   "tpl": "QUY ĐỊNH HỒ BƠI / POOL RULES\n• Không có nhân viên cứu hộ – No lifeguard on duty\n• Trẻ em phải có người lớn trông – Children must be supervised at all times\n• Độ sâu: … m – Depth: … m\n• Giờ sử dụng: 7:00–22:00 – Pool hours: 7:00–22:00\n• Không uống rượu bia khi bơi – No alcohol while swimming\n• Khẩn cấp gọi 115 – Emergency: 115",
+   "checked": "2026-12-19",
+   "level": "tham-khao",
+   "sam": null
+  },
+  {
+   "id": "giathuong",
+   "g": "gi",
+   "t": "Giá ngày thường",
+   "q": "Giá thuê một đêm ngày thường của villa là bao nhiêu?",
+   "why": "Giá quá cao thì vắng khách, quá thấp thì lỗ và khó tăng lại. Cách nhanh nhất là so với 5–10 villa tương tự quanh khu vực.",
+   "f": [
+    [
+     "gia",
+     "Giá 1 đêm ngày thường (đặt trực tiếp)",
+     "8.000.000đ"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Lên Airbnb và Agoda, lọc villa cùng khu, cùng số phòng ngủ, xem giá 3 ngày thường tới.",
+     "Lấy mức giữa, rồi cộng/trừ theo điểm mạnh yếu (hồ bơi, view, mới/cũ).",
+     "Tính chi phí mỗi lượt (dọn phòng, điện nước, giặt ủi, hoa hồng kênh) để chắc chắn có lãi.",
+     "Giá trên Airbnb/Agoda nên cao hơn giá đặt trực tiếp khoảng 15–20% để bù hoa hồng."
+    ],
+    "where": "Tự làm",
+    "papers": [],
+    "time": "1 giờ",
+    "cost": "Miễn phí"
+   },
+   "sam": "Sam Villa: đặt trực tiếp 8 triệu/đêm ngày thường; giá sỉ cho cộng tác viên 7 triệu/đêm.",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "giacuoituan",
+   "g": "gi",
+   "t": "Giá cuối tuần và lễ",
+   "q": "Cuối tuần và ngày lễ villa tính giá thế nào?",
+   "why": "Thứ Sáu, thứ Bảy và lễ luôn đông khách. Cộng thêm hợp lý giúp tăng doanh thu mà vẫn kín lịch.",
+   "f": [
+    [
+     "gia",
+     "Giá cuối tuần / lễ",
+     "8.500.000đ (+500k)"
+    ],
+    [
+     "ngay",
+     "Ngày tính là cuối tuần",
+     "Tối thứ Sáu, thứ Bảy"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Chọn ngày tính cuối tuần (thường là đêm thứ Sáu và thứ Bảy).",
+     "Cộng thêm 5–20% so với ngày thường, hoặc một số tiền cố định.",
+     "Liệt kê trước các kỳ lễ trong năm: 30/4–1/5, 2/9, Tết Dương lịch, Giỗ Tổ.",
+     "Có thể yêu cầu ở tối thiểu 2 đêm dịp lễ."
+    ],
+    "where": "Tự làm",
+    "papers": [],
+    "time": "20 phút",
+    "cost": "Miễn phí"
+   },
+   "sam": "Sam Villa: cuối tuần và lễ (trừ Tết) chỉ cộng 500k thành 8,5 triệu; ưu tiên ở tối thiểu 2 đêm; tối thứ Bảy chỉ giữ chỗ khi đã trả đủ.",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "giatet",
+   "g": "gi",
+   "t": "Giá Tết",
+   "q": "Giá dịp Tết Nguyên đán của villa đã chốt chưa?",
+   "why": "Tết là mùa cao điểm nhất, khách đặt từ 2–3 tháng trước. Chưa chốt giá Tết sớm thì dễ bán hớ.",
+   "f": [
+    [
+     "gia",
+     "Giá Tết / đêm",
+     "10.000.000đ"
+    ],
+    [
+     "ngay",
+     "Những ngày áp dụng",
+     "Mùng 1–3 Tết"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Xác định các đêm tính giá Tết (thường từ 28 Tết đến mùng 4–6).",
+     "Đặt giá cao hơn ngày thường 25–50%, xem villa xung quanh đã kín chưa để điều chỉnh.",
+     "Mở bán sớm (khoảng 3 tháng trước) và yêu cầu thanh toán 100% hoặc cọc cao."
+    ],
+    "where": "Tự làm",
+    "papers": [],
+    "time": "20 phút",
+    "cost": "Miễn phí"
+   },
+   "sam": "Sam Villa: giá Tết đặt trực tiếp 10 triệu/đêm.",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "coc",
+   "g": "gi",
+   "t": "Đặt cọc và thanh toán",
+   "q": "Villa nhận cọc và thanh toán như thế nào?",
+   "why": "Quy định cọc rõ ràng giúp tránh khách \"bùng\" phút chót, nhất là cuối tuần.",
+   "f": [
+    [
+     "coc",
+     "Mức cọc khi xác nhận",
+     "50%"
+    ],
+    [
+     "conlai",
+     "Phần còn lại trả khi nào",
+     "Trước 14:00 ngày nhận phòng"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Chọn mức cọc (phổ biến 30–50%) khi xác nhận đặt phòng.",
+     "Hạn thanh toán phần còn lại (ví dụ trước giờ nhận phòng).",
+     "Ghi rõ: quá hạn không thanh toán thì tự huỷ, không hoàn cọc.",
+     "Gửi số tài khoản kèm nội dung chuyển khoản là mã đặt phòng để dễ đối soát."
+    ],
+    "where": "Tự làm",
+    "papers": [],
+    "time": "15 phút",
+    "cost": "Miễn phí"
+   },
+   "sam": "Sam Villa: cọc 50% khi xác nhận, 50% còn lại trước 14:00 ngày nhận phòng; quá hạn tự huỷ, không hoàn cọc.",
+   "tpl": "Cảm ơn anh/chị đã đặt villa. Để giữ phòng, anh/chị vui lòng chuyển cọc 50% = … đ vào tài khoản … (ngân hàng …), nội dung: mã đặt phòng …. Phần còn lại thanh toán trước 14:00 ngày nhận phòng. Quá hạn đặt phòng sẽ tự huỷ và không hoàn cọc ạ.",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "huy",
+   "g": "gi",
+   "t": "Chính sách huỷ phòng",
+   "q": "Nếu khách huỷ hoặc đổi ngày thì villa xử lý thế nào?",
+   "why": "Villa nguyên căn mất một đơn là mất trắng cả đêm. Chính sách huỷ phải ghi rõ trước khi khách chuyển cọc.",
+   "f": [
+    [
+     "cs",
+     "Chính sách huỷ / đổi ngày",
+     "Không hoàn, không đổi ngày sau khi xác nhận"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Chọn kiểu: linh hoạt (huỷ trước 7 ngày hoàn 100%), vừa (trước 14 ngày hoàn 50%) hay nghiêm (không hoàn).",
+     "Riêng mùa cao điểm và Tết nên dùng kiểu nghiêm.",
+     "Chọn cùng kiểu tương ứng trên Airbnb/Agoda để không lệch."
+    ],
+    "where": "Tự làm",
+    "papers": [],
+    "time": "15 phút",
+    "cost": "Miễn phí"
+   },
+   "sam": "Sam Villa: đơn đã xác nhận không hoàn, không huỷ, không đổi ngày hoặc giảm số đêm.",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "phuthu",
+   "g": "gi",
+   "t": "Phụ thu và tiền cọc tài sản",
+   "q": "Villa có phụ thu người thêm, nhận phòng sớm, trả phòng muộn và cọc tài sản không?",
+   "why": "Các khoản này giúp bù chi phí thật và giữ khách cẩn thận với tài sản. Nói trước thì khách vui vẻ trả.",
+   "f": [
+    [
+     "nguoi",
+     "Phụ thu người thêm",
+     "300k/người, tính 1 lần cả kỳ"
+    ],
+    [
+     "som",
+     "Nhận sớm / trả muộn",
+     "Trả muộn 11–12h miễn phí, 12–15h +30%"
+    ],
+    [
+     "coctaisan",
+     "Cọc tài sản khi nhận phòng",
+     "2.000.000đ, hoàn khi trả phòng"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Phụ thu người vượt sức chứa chuẩn (tính theo người hoặc theo đêm).",
+     "Bảng phụ thu nhận phòng sớm / trả phòng muộn theo khung giờ.",
+     "Cọc tài sản bằng tiền mặt hoặc chuyển khoản lúc nhận phòng, hoàn lại khi trả phòng nếu không hư hỏng."
+    ],
+    "where": "Tự làm",
+    "papers": [],
+    "time": "15 phút",
+    "cost": "Miễn phí"
+   },
+   "sam": "Sam Villa: người thêm 300k, tính 1 lần cả kỳ; nhận sớm 5–9h +50%, 9–14h +30%; trả muộn 11–12h miễn phí, 12–15h +30%, 15–18h +50%, sau 18h +100%; cọc tài sản 2 triệu (chủ yếu để răn đe, hầu như không trừ).",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "airbnb",
+   "g": "kb",
+   "t": "Airbnb",
+   "q": "Villa đã có trang trên Airbnb chưa?",
+   "why": "Airbnb mang nhiều khách nước ngoài và khách trẻ. Chủ tự đăng thường trả phí khoảng 3% (phí chia với khách). Chủ dùng phần mềm quản lý kênh đang bị chuyển sang phí 15,5% chủ trả toàn bộ, hạn cuối 9/3/2027, nên phải tăng giá khoảng 15% để giữ nguyên tiền về. Tạo trang miễn phí.",
+   "f": [
+    [
+     "link",
+     "Link trang Airbnb",
+     "https://www.airbnb.com/rooms/…"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Vào airbnb.com.vn, chọn \"Cho thuê chỗ ở qua Airbnb\", đăng nhập bằng email/số điện thoại.",
+     "Chọn loại \"Toàn bộ nhà\", điền số phòng, giường, tiện ích, tải ảnh lên.",
+     "Viết tiêu đề ngắn nêu điểm mạnh (ví dụ \"Villa 5PN hồ bơi ven sông\"), mô tả, nội quy.",
+     "Đặt giá, chính sách huỷ, giờ nhận trả phòng.",
+     "Thêm tài khoản ngân hàng nhận tiền và xác minh danh tính.",
+     "Bật đồng bộ lịch (iCal) với các kênh khác để không bị trùng."
+    ],
+    "where": "airbnb.com.vn",
+    "papers": [
+     "CCCD để xác minh",
+     "Tài khoản ngân hàng"
+    ],
+    "time": "1–2 giờ, duyệt trong vòng 1 ngày",
+    "cost": "Miễn phí tạo trang"
+   },
+   "sam": "Sam Villa có 1 trang Airbnb, lịch đồng bộ với Agoda và trang đặt trực tiếp mỗi sáng.",
+   "src": [
+    [
+     "Airbnb: chuyển sang phí 15,5% chủ nhà trả",
+     "https://www.airbnb.com.vn/resources/hosting-homes/a/simplifying-airbnb-service-fees-746"
+    ]
+   ],
+   "checked": "2026-12-19",
+   "level": "kiem-chung"
+  },
+  {
+   "id": "agoda",
+   "g": "kb",
+   "t": "Agoda / Booking.com",
+   "q": "Villa đã lên Agoda hoặc Booking.com chưa?",
+   "why": "Agoda và Booking mạnh với khách châu Á và khách Việt đặt qua app. Hoa hồng khoảng 15–20% nên giá trên đó cần cao hơn giá trực tiếp.",
+   "f": [
+    [
+     "link",
+     "Link / mã chỗ nghỉ",
+     "Agoda ID …"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Đăng ký tại ycs.agoda.com (Agoda) hoặc join.booking.com (Booking.com).",
+     "Chọn loại hình \"Biệt thự / nhà nguyên căn\", điền thông tin, ảnh, giá.",
+     "Cung cấp giấy ĐKKD và tài khoản nhận tiền (Agoda thường thu tiền khách rồi trả lại cho chủ sau khi khách ở).",
+     "Bật lịch đồng bộ iCal để khoá ngày đã bán ở kênh khác."
+    ],
+    "where": "ycs.agoda.com, join.booking.com",
+    "papers": [
+     "Giấy ĐKKD",
+     "CCCD",
+     "Tài khoản ngân hàng"
+    ],
+    "time": "1–3 ngày duyệt",
+    "cost": "Miễn phí tạo; hoa hồng 15–20% mỗi đơn"
+   },
+   "sam": "Sam Villa có 2 trang trên Agoda. Tiền ròng từ Agoda khoảng 80% giá khách trả.",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "gmaps",
+   "g": "kb",
+   "t": "Google Maps",
+   "q": "Villa đã có hồ sơ trên Google Maps (Google Business Profile) chưa?",
+   "why": "Khách hay tìm \"villa + tên khu\" trên Google. Có hồ sơ Maps với ảnh, đánh giá và nút đặt phòng là kênh khách trực tiếp miễn phí, không mất hoa hồng.",
+   "f": [
+    [
+     "link",
+     "Link Google Maps của villa",
+     ""
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Vào business.google.com, đăng nhập Gmail, chọn \"Thêm doanh nghiệp\".",
+     "Loại hình: \"Biệt thự\" hoặc \"Nhà nghỉ dưỡng\". Ghim đúng vị trí cổng.",
+     "Xác minh (bằng video quay villa, thư, hoặc gọi điện tuỳ Google yêu cầu).",
+     "Thêm ảnh, giờ nhận trả phòng, số Zalo, link trang đặt phòng.",
+     "Nhờ khách cũ để lại đánh giá."
+    ],
+    "where": "business.google.com",
+    "papers": [],
+    "time": "30 phút, xác minh vài ngày",
+    "cost": "Miễn phí"
+   },
+   "sam": "Hồ sơ Google Maps của Sam Villa trỏ nút \"Đặt ngay\" về trang đặt phòng trực tiếp.",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "lienhe",
+   "g": "kb",
+   "t": "Zalo / WhatsApp liên hệ",
+   "q": "Villa có số Zalo và WhatsApp riêng để khách nhắn đặt phòng chưa?",
+   "why": "Khách Việt chủ yếu chốt qua Zalo, khách nước ngoài qua WhatsApp. Một số riêng cho villa giúp không lẫn với việc cá nhân.",
+   "f": [
+    [
+     "zalo",
+     "Số Zalo",
+     ""
+    ],
+    [
+     "wa",
+     "Số WhatsApp",
+     "+84…"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Dùng một số điện thoại riêng cho villa (sim phụ cũng được).",
+     "Tạo Zalo, đặt ảnh đại diện là logo/ảnh villa, tên hiển thị là tên villa.",
+     "Cài WhatsApp Business cùng số đó, bật tin nhắn chào tự động.",
+     "Soạn sẵn tin trả lời nhanh: giá, ảnh, số tài khoản, nội quy."
+    ],
+    "where": "Ứng dụng Zalo, WhatsApp Business",
+    "papers": [],
+    "time": "30 phút",
+    "cost": "Miễn phí"
+   },
+   "sam": "Sam Villa dùng một số cho cả Zalo và WhatsApp; khách tiếng Anh ưu tiên WhatsApp.",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "trangrieng",
+   "g": "kb",
+   "t": "Trang đặt phòng riêng",
+   "q": "Villa đã có trang web đặt phòng trực tiếp chưa (không qua Airbnb/Agoda)?",
+   "why": "Khách đặt trực tiếp không mất 15–20% hoa hồng. Trang riêng có lịch trống, ảnh, giá giúp khách tin tưởng và tự đặt.",
+   "f": [
+    [
+     "link",
+     "Link trang đặt phòng",
+     "https://…"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Hệ thống sẽ tạo sẵn trang đặt phòng cho villa từ thông tin trong hồ sơ (tên, ảnh, giá, nội quy).",
+     "Lịch trống tự cập nhật từ Airbnb/Agoda mỗi ngày.",
+     "Khách chọn ngày, trang tự tính tiền và gửi yêu cầu qua Zalo/WhatsApp cho chủ duyệt.",
+     "Gắn link vào Google Maps, Facebook, Zalo."
+    ],
+    "where": "Có sẵn trong hệ thống",
+    "papers": [],
+    "time": "Tự động khi hồ sơ đủ tên, ảnh, giá",
+    "cost": "Đã gồm trong hệ thống"
+   },
+   "sam": "Trang của Sam Villa: nongcavn.github.io/samvilla. Khách chọn ngày, trang tính giá, rồi gửi yêu cầu qua Zalo/WhatsApp.",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "ical",
+   "g": "kb",
+   "t": "Đồng bộ lịch chống trùng",
+   "q": "Lịch các kênh (Airbnb, Agoda, đặt trực tiếp) đã được đồng bộ với nhau chưa?",
+   "why": "Bán cùng lúc nhiều kênh mà không đồng bộ thì rất dễ hai khách đặt trùng một ngày, phải huỷ, bị phạt và mất điểm đánh giá.",
+   "f": [
+    [
+     "cach",
+     "Đang đồng bộ bằng cách nào",
+     "iCal / hệ thống tự động"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Trên mỗi kênh, tìm mục \"Xuất lịch\" / \"Export calendar\" để lấy link iCal.",
+     "Dán các link iCal đó vào hệ thống; hệ thống sẽ gộp thành một lịch chung.",
+     "Mỗi khi có đơn ở một kênh, hệ thống báo và khoá ngày ở các kênh còn lại.",
+     "Đơn đặt trực tiếp: nhập vào hệ thống ngay khi khách chuyển cọc."
+    ],
+    "where": "Trong phần cài đặt lịch của từng kênh",
+    "papers": [],
+    "time": "20 phút",
+    "cost": "Miễn phí"
+   },
+   "sam": "Sam Villa đồng bộ mỗi sáng 6:47: đọc đơn mới từ Gmail, cập nhật lịch, báo trùng nếu có.",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "donphong",
+   "g": "vh",
+   "t": "Người dọn phòng",
+   "q": "Villa đã có người dọn phòng sau mỗi lượt khách chưa?",
+   "why": "Sạch sẽ là tiêu chí được chấm điểm nhiều nhất. Cần người chắc chắn có mặt sau mỗi lần trả phòng, kể cả cuối tuần.",
+   "f": [
+    [
+     "ai",
+     "Người / đội dọn",
+     "Đội 3 người"
+    ],
+    [
+     "gia",
+     "Chi phí",
+     "65.000đ/giờ"
+    ],
+    [
+     "sdt",
+     "Số điện thoại",
+     ""
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Tìm 2–3 người gần villa (hỏi hàng xóm, nhóm Zalo khu vực), có người dự phòng.",
+     "Thoả thuận trả theo giờ hoặc theo lượt.",
+     "Đưa checklist dọn phòng cố định (mẫu bên dưới), yêu cầu chụp ảnh sau khi dọn.",
+     "Báo lịch trả phòng cho đội dọn ngay khi có đơn mới."
+    ],
+    "where": "Hàng xóm, nhóm Zalo khu vực, dịch vụ dọn dẹp",
+    "papers": [],
+    "time": "Vài ngày",
+    "cost": "Tham khảo 50–80k/giờ; villa 5 phòng khoảng 6 giờ công/lượt"
+   },
+   "sam": "Sam Villa: đội dọn riêng 65k/giờ, mỗi lượt trả phòng 3 người × 2 giờ (khoảng 390k).",
+   "tpl": "CHECKLIST DỌN PHÒNG\n□ Thay toàn bộ ga gối, vỏ chăn, khăn\n□ Lau sàn, hút bụi các phòng\n□ Cọ toilet, lavabo, vòi sen; thay giấy vệ sinh\n□ Bổ sung dầu gội, sữa tắm, bàn chải\n□ Rửa bát, lau bếp, đổ rác, kiểm tra tủ lạnh\n□ Vớt lá, kiểm tra nước hồ bơi\n□ Kiểm tra đồ hư hỏng, thất lạc → chụp ảnh báo chủ\n□ Tắt điện, khoá cửa, chụp ảnh gửi chủ",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "checkin",
+   "g": "vh",
+   "t": "Cách nhận phòng",
+   "q": "Khách nhận phòng bằng cách nào: tự nhận bằng mã khoá hay có người đón?",
+   "why": "Khoá mã giúp khách tự nhận phòng bất kỳ giờ nào, chủ không phải trực. Nếu đón trực tiếp thì cần người có mặt đúng giờ.",
+   "f": [
+    [
+     "cach",
+     "Cách nhận phòng",
+     "Khoá mã, gửi mã trước 1 ngày"
+    ],
+    [
+     "huongdan",
+     "Hướng dẫn đường / gửi khách",
+     ""
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Lắp khoá điện tử có mã (đổi mã sau mỗi lượt khách).",
+     "Soạn tin hướng dẫn: địa chỉ, ảnh cổng, chỗ đậu xe, mã cửa, wifi, số khẩn cấp.",
+     "Gửi tin hướng dẫn 1 ngày trước ngày nhận phòng.",
+     "Nhắn hỏi thăm sau khi khách vào 1 giờ."
+    ],
+    "where": "Cửa hàng khoá điện tử, Shopee",
+    "papers": [],
+    "time": "1 ngày",
+    "cost": "Khoá mã tham khảo 2–6 triệu"
+   },
+   "sam": "Phần lớn khách Sam Villa tự nhận phòng bằng mã cửa; nếu không, chủ đón trực tiếp để lấy thông tin hộ chiếu.",
+   "tpl": "Chào anh/chị, villa xin gửi hướng dẫn nhận phòng ngày mai:\n• Địa chỉ: … (link Google Maps)\n• Giờ nhận phòng: từ 14:00\n• Mã cửa: … (bấm mã rồi nhấn #)\n• Wifi: … / mật khẩu: …\n• Đậu xe: …\n• Cần gì cứ gọi/nhắn: …\nChúc cả nhà kỳ nghỉ vui vẻ!",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "ctv",
+   "g": "vh",
+   "t": "Cộng tác viên bán phòng",
+   "q": "Anh/chị có muốn bán qua cộng tác viên (người giới thiệu khách, môi giới) không?",
+   "why": "Cộng tác viên giúp villa mới có khách nhanh. Cần chốt cách tính rõ ràng để không lẫn lộn tiền.",
+   "f": [
+    [
+     "cach",
+     "Cách làm với cộng tác viên",
+     "Giá sỉ 7 triệu, CTV tự bán giá của họ"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Chọn cách: trả hoa hồng % trên giá bán, hoặc bán giá sỉ để CTV tự cộng lời.",
+     "Quy định CTV chuyển cọc cho chủ, chủ không thu tiền trực tiếp khách của CTV (tránh lộn xộn).",
+     "Gửi CTV bộ ảnh, nội quy và lịch trống mới nhất."
+    ],
+    "where": "Nhóm Zalo/Facebook du lịch, đại lý tour",
+    "papers": [],
+    "time": "Tuỳ",
+    "cost": "Theo thoả thuận"
+   },
+   "sam": "Sam Villa bán giá sỉ 7 triệu/đêm cho CTV, CTV tự đặt giá với khách và chuyển cọc cho chủ.",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "suco",
+   "g": "vh",
+   "t": "Xử lý sự cố",
+   "q": "Villa đã có danh bạ thợ và cách xử lý khi có sự cố (mất điện, hỏng máy bơm, khách ồn ào) chưa?",
+   "why": "Sự cố luôn xảy ra vào lúc khó nhất, thường là tối thứ Bảy. Có sẵn số thợ và kịch bản xử lý giúp giữ được điểm đánh giá.",
+   "f": [
+    [
+     "tho",
+     "Danh bạ thợ",
+     "Điện: …, Nước: …, Hồ bơi: …"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Lưu số: thợ điện, thợ nước, người bảo trì hồ bơi, điện lực, công an phường, cấp cứu 115, cứu hoả 114.",
+     "Viết kịch bản ngắn cho 5 sự cố hay gặp: mất điện, mất nước, tắc toilet, khách ồn sau 22h, khách làm hư đồ.",
+     "Để sẵn đèn pin, cầu chì, thông tắc ở villa.",
+     "Khi sự cố: xin lỗi khách trước, báo thời gian xử lý, bù bằng ưu đãi nhỏ nếu cần."
+    ],
+    "where": "Tự làm",
+    "papers": [],
+    "time": "1 giờ",
+    "cost": "Miễn phí"
+   },
+   "sam": "Sam Villa có sẵn danh bạ thợ và hướng dẫn xử lý sự cố trong sổ tay vận hành.",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "dichvu",
+   "g": "vh",
+   "t": "Dịch vụ thêm",
+   "q": "Villa có bán thêm dịch vụ như BBQ, ăn sáng, đưa đón sân bay không?",
+   "why": "Dịch vụ thêm tăng doanh thu mỗi đơn và làm khách hài lòng hơn. Nếu bán đồ ăn nên ghi thêm ngành ăn uống khi đăng ký kinh doanh.",
+   "f": [
+    [
+     "ds",
+     "Dịch vụ và giá",
+     "BBQ 35 USD/người, ăn sáng 5 USD/khách, đón sân bay miễn phí từ 4 đêm"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Chọn 2–3 dịch vụ dễ làm: BBQ, ăn sáng, đưa đón.",
+     "Tìm nơi cung cấp (bếp nấu thuê, nhà xe) và chốt giá vốn.",
+     "Định giá bán, yêu cầu đặt trước ít nhất 1 ngày.",
+     "Đưa thực đơn có ảnh vào tin nhắn chào khách."
+    ],
+    "where": "Bếp nấu thuê, nhà xe gần villa",
+    "papers": [],
+    "time": "Vài ngày",
+    "cost": "Theo giá vốn"
+   },
+   "sam": "Sam Villa: BBQ 35 USD/người (tối thiểu 4), ăn sáng cơ bản 5 USD/khách, ăn sáng đầy đủ 15 USD/người, miễn phí đón sân bay khi ở từ 4 đêm; tất cả đặt trước 1 ngày.",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "nganhang",
+   "g": "tc",
+   "t": "Tài khoản nhận tiền",
+   "q": "Villa đã có tài khoản ngân hàng riêng để nhận tiền khách chưa?",
+   "why": "Tách tiền villa khỏi tiền cá nhân giúp đối soát dễ, khai thuế đúng và biết villa lãi lỗ thật bao nhiêu.",
+   "f": [
+    [
+     "nh",
+     "Ngân hàng",
+     "Vietcombank"
+    ],
+    [
+     "stk",
+     "Số tài khoản",
+     ""
+    ],
+    [
+     "ten",
+     "Tên chủ tài khoản",
+     ""
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Mở một tài khoản riêng (có thể đứng tên hộ kinh doanh hoặc chủ hộ).",
+     "Tạo mã QR nhận tiền để gửi khách.",
+     "Yêu cầu khách ghi mã đặt phòng trong nội dung chuyển khoản.",
+     "Bật thông báo biến động số dư để xác nhận cọc ngay."
+    ],
+    "where": "Ngân hàng hoặc app ngân hàng",
+    "papers": [
+     "CCCD",
+     "Giấy ĐKKD nếu mở tài khoản hộ kinh doanh"
+    ],
+    "time": "15–30 phút",
+    "cost": "Thường miễn phí"
+   },
+   "sam": "Sam Villa nhận chuyển khoản, đối chiếu theo mã đặt phòng SV-XXXX.",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "thuchi",
+   "g": "tc",
+   "t": "Sổ thu chi",
+   "q": "Anh/chị đã có cách ghi thu chi của villa chưa?",
+   "why": "Không ghi thu chi thì không biết villa lãi thật hay không, và từ 2026 hộ kinh doanh phải tự kê khai doanh thu (đã bỏ thuế khoán).",
+   "f": [
+    [
+     "cach",
+     "Đang ghi bằng gì",
+     "Hệ thống / Google Sheets / sổ tay"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Hệ thống tự ghi doanh thu từ mỗi đơn đặt phòng.",
+     "Chi phí: ghi điện, nước, dọn phòng, giặt ủi, sửa chữa, hoa hồng kênh, đồ dùng.",
+     "Cuối tháng xem báo cáo lãi lỗ và công suất phòng.",
+     "Giữ hoá đơn, chứng từ ít nhất 5 năm."
+    ],
+    "where": "Có sẵn trong hệ thống",
+    "papers": [],
+    "time": "5 phút mỗi tuần",
+    "cost": "Miễn phí"
+   },
+   "sam": "Sam Villa ghi doanh thu tự động theo từng đơn; tiền Agoda ghi theo tiền ròng (khoảng 80%).",
+   "checked": "2026-12-19",
+   "level": "tham-khao"
+  },
+  {
+   "id": "thue",
+   "g": "tc",
+   "t": "Thuế",
+   "q": "Anh/chị đã nắm cách khai thuế cho villa chưa?",
+   "why": "Từ 1/1/2026 hộ kinh doanh bỏ thuế khoán và lệ phí môn bài, chuyển sang tự khai. Doanh thu đến 1 tỷ/năm không phải nộp GTGT và TNCN nhưng vẫn phải khai doanh thu. Trên 1 tỷ phải dùng hoá đơn điện tử.",
+   "f": [
+    [
+     "muc",
+     "Doanh thu dự kiến / năm",
+     "dưới 1 tỷ / trên 1 tỷ"
+    ],
+    [
+     "cach",
+     "Cách khai",
+     "eTax Mobile"
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Ước doanh thu năm. Villa 8 triệu/đêm, kín 40% là khoảng 1,17 tỷ, nên nhiều villa sẽ vượt ngưỡng 1 tỷ.",
+     "Đến 1 tỷ: chỉ khai doanh thu, không nộp GTGT, TNCN.",
+     "Trên 1 tỷ: GTGT 5% trên toàn bộ doanh thu; TNCN 2% trên phần doanh thu vượt 1 tỷ (hoặc chọn 15% trên thu nhập nếu có đủ chứng từ chi phí). Ví dụ doanh thu 1,17 tỷ: GTGT khoảng 58,5 triệu + TNCN khoảng 3,4 triệu.",
+     "Trên 1 tỷ: đăng ký hoá đơn điện tử có mã của cơ quan thuế (hoặc máy tính tiền kết nối thuế).",
+     "Cài app eTax Mobile, đăng nhập bằng mã số thuế để khai và nộp; kỳ khai và hạn nộp hỏi thuế cơ sở để chắc chắn.",
+     "Đơn qua Airbnb/Agoda cũng phải tính vào doanh thu."
+    ],
+    "where": "App eTax Mobile hoặc thuedientu.gdt.gov.vn; hỏi thuế cơ sở nơi đặt villa",
+    "papers": [
+     "Mã số thuế hộ kinh doanh",
+     "Sổ doanh thu"
+    ],
+    "time": "Khai quý: 30 phút",
+    "cost": "Theo doanh thu"
+   },
+   "sam": "Sam Villa ghi doanh thu theo từng đơn để cuối quý chỉ cần cộng số và khai.",
+   "src": [
+    [
+     "Thuế TNCN nhà nghỉ 2026 (Luật 109/2025, NĐ 68/2026, NĐ 141/2026)",
+     "https://ehotel.vn/thue-tncn-nha-nghi-2-phan-tram-hay-15-phan-tram"
+    ],
+    [
+     "Mức thuế dịch vụ lưu trú 2026",
+     "https://www.misaeshop.vn/49319/muc-thue-kinh-doanh-dich-vu-luu-tru-2026"
+    ],
+    [
+     "Thuế hộ kinh doanh 2026: bỏ khoán, ngưỡng 1 tỷ",
+     "https://luatdanviet.com.vn/thue-ho-kinh-doanh-2026/"
+    ]
+   ],
+   "checked": "2026-12-19",
+   "level": "kiem-chung"
+  },
+  {
+   "id": "baohiem",
+   "g": "tc",
+   "t": "Bảo hiểm cháy nổ và tài sản",
+   "q": "Villa đã mua bảo hiểm cháy nổ hoặc bảo hiểm tài sản chưa?",
+   "why": "Một sự cố cháy hay hư hỏng lớn có thể mất cả năm lợi nhuận. Bảo hiểm cháy nổ bắt buộc áp dụng theo Nghị định 67/2023 và Nghị định 220/2026 (từ 1/7/2026) cho các cơ sở trong danh mục nguy hiểm cháy nổ; villa nhỏ thường không bắt buộc nhưng vẫn nên mua.",
+   "f": [
+    [
+     "cty",
+     "Công ty bảo hiểm",
+     ""
+    ],
+    [
+     "han",
+     "Hạn hợp đồng",
+     ""
+    ]
+   ],
+   "how": {
+    "steps": [
+     "Hỏi công an PCCC xem villa có thuộc diện bắt buộc mua bảo hiểm cháy nổ không.",
+     "Xin báo giá 2–3 công ty (Bảo Việt, PVI, Bảo Minh…) cho gói cháy nổ + tài sản + trách nhiệm với khách.",
+     "Đặt lịch nhắc gia hạn hằng năm."
+    ],
+    "where": "Công ty bảo hiểm hoặc ngân hàng",
+    "papers": [
+     "Giấy tờ nhà",
+     "Danh sách tài sản"
+    ],
+    "time": "1–3 ngày",
+    "cost": "Tham khảo vài trăm nghìn đến vài triệu/năm tuỳ giá trị villa"
+   },
+   "src": [
+    [
+     "Bảo hiểm cháy nổ bắt buộc 2026 (NĐ 67/2023, NĐ 220/2026)",
+     "https://thegioibaohiem.net/vi/tin-tuc/1086/quy-dinh-nao-phai-mua-bao-hiem-chay-no-bat-buoc-2026.html"
+    ]
+   ],
+   "checked": "2026-12-19",
+   "level": "kiem-chung",
+   "sam": null
+  }
+ ]
+}
