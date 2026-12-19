@@ -7,7 +7,7 @@
 //   source: mã kênh ('airbnb', 'agoda-…') | 'direct' | 'block';  status: confirmed | pending | cancelled | declined
 //   Khóa lịch = source 'block', status 'confirmed'. pending chỉ chiếm lịch khi hold_until còn hạn.
 // GHI đặt phòng / khóa lịch đi qua createBooking + findClashes của villaos/booking (kiểm tra trùng nguyên tử),
-// truyền vào qua tham số `booking` (xem route.js). Không có thì dùng bản dự phòng bên dưới (chỉ cho kiểm thử).
+// truyền vào qua tham số `booking` (xem route.js): createBooking(db, row snake_case có id) → boolean. Không có thì dùng bản dự phòng bên dưới (chỉ cho kiểm thử).
 //
 // Hàm trả dữ liệu đã chuẩn hóa cho tools.js:
 //   villa:   { id, name, base_price, weekend_price, min_nights, max_guests, description }
@@ -103,8 +103,7 @@ export function d1Store(db, booking = null) {
     overlapping: async (orgId, villaId, from, to, exceptId) => {
       if (!(await ownVilla(orgId, villaId))) return [];
       if (booking) {
-        const rows = await booking.findClashes(db, villaId, from, to);
-        return (rows || []).filter((b) => b.id !== exceptId).map(normBooking);
+        return ((await booking.findClashes(db, villaId, from, to, exceptId || '')) || []).map(normBooking);
       }
       return (await all(`SELECT ${BK_COLS} FROM bookings b JOIN villas v ON v.id = b.villa_id
                          WHERE v.org_id = ? AND b.villa_id = ? AND ${ACTIVE} AND b.check_in < ? AND b.check_out > ? AND b.id != ?`,
@@ -115,24 +114,23 @@ export function d1Store(db, booking = null) {
     createBooking: async (orgId, b) => {
       if (!(await ownVilla(orgId, b.villa_id))) throw new Error('Không tìm thấy villa');
       const isBlock = b.status === STATUS.BLOCKED;
+      const v = await first('SELECT slug FROM villas WHERE id = ?', b.villa_id);
+      const rand = crypto.randomUUID().replace(/-/g, '').slice(0, 5).toUpperCase();
       const row = {
-        villaId: b.villa_id, source: isBlock ? 'block' : (b.source || 'direct'), status: isBlock ? 'confirmed' : (b.status || 'pending'),
-        checkIn: b.check_in, checkOut: b.check_out, guestName: b.guest_name || '', guestPhone: b.guest_phone || '',
+        id: isBlock ? 'BLOCK-' + rand : String((v && v.slug) || 'VIL').replace(/[^a-z0-9]/gi, '').slice(0, 3).toUpperCase() + '-' + rand,
+        villa_id: b.villa_id, source: isBlock ? 'block' : (b.source || 'direct'), status: isBlock ? 'confirmed' : (b.status || 'pending'),
+        check_in: b.check_in, check_out: b.check_out, hold_until: null, // đơn chủ tự nhập: giữ tới khi chủ hủy
+        guest_name: b.guest_name || '', guest_phone: b.guest_phone || '',
         adults: b.adults ?? b.guests ?? null, children: b.children ?? 0, total: b.total_amount ?? null, note: b.notes || '',
-        holdUntil: null, // đơn chủ villa tự nhập: giữ chỗ tới khi chủ hủy, không tự hết hạn
       };
-      if (booking) {
-        const r = await booking.createBooking(db, row);
-        if (!r) return null;
-        return typeof r === 'string' ? r : r.id;
-      }
+      if (booking) return (await booking.createBooking(db, row)) ? row.id : null;
       // Bản dự phòng (kiểm thử): kiểm tra trùng + chèn trong một câu lệnh.
-      const id = uid('bk');
+      const id = row.id;
       const res = await run(`INSERT INTO bookings (id, villa_id, source, status, check_in, check_out, hold_until, guest_name, guest_phone, adults, children, total, note, created_at, updated_at)
         SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now')
         WHERE NOT EXISTS (SELECT 1 FROM bookings b WHERE b.villa_id = ? AND ${ACTIVE} AND b.check_in < ? AND b.check_out > ?)`,
-        id, row.villaId, row.source, row.status, row.checkIn, row.checkOut, row.holdUntil, row.guestName, row.guestPhone,
-        row.adults, row.children, row.total, row.note, row.villaId, nowIso(), row.checkOut, row.checkIn);
+        id, row.villa_id, row.source, row.status, row.check_in, row.check_out, row.hold_until, row.guest_name, row.guest_phone,
+        row.adults, row.children, row.total, row.note, row.villa_id, nowIso(), row.check_out, row.check_in);
       return res.meta && res.meta.changes ? id : null;
     },
 
