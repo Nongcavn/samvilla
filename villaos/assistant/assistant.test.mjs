@@ -7,17 +7,18 @@ import { d1Store } from './store-d1.js';
 import { TOOLS } from './tools.js';
 
 const sq = new Database(':memory:');
-sq.exec(`CREATE TABLE villas(id TEXT PRIMARY KEY, org_id TEXT, name TEXT, base_price INT, weekend_price INT, min_nights INT, max_guests INT, description TEXT);
-CREATE TABLE villa_prices(id TEXT PRIMARY KEY, villa_id TEXT, date_from TEXT, date_to TEXT, price INT, label TEXT);
-CREATE TABLE bookings(id TEXT PRIMARY KEY, villa_id TEXT, source TEXT, guest_name TEXT, guest_phone TEXT, check_in TEXT, check_out TEXT, guests INT, total_amount INT, net_amount INT, status TEXT, notes TEXT, created_at TEXT, updated_at TEXT);`);
+sq.exec(`CREATE TABLE villas(id TEXT PRIMARY KEY, org_id TEXT, slug TEXT, name TEXT, feed_token TEXT, timezone TEXT, base_price INT, min_nights INT, hold_hours INT, config TEXT);
+CREATE TABLE prices(villa_id TEXT, date TEXT, price INT, PRIMARY KEY(villa_id, date));
+CREATE TABLE bookings(id TEXT PRIMARY KEY, villa_id TEXT, source TEXT, status TEXT, check_in TEXT, check_out TEXT, hold_until TEXT, guest_name TEXT, guest_phone TEXT, adults INT, children INT, total INT, note TEXT, ical_uid TEXT, created_at TEXT, updated_at TEXT);`);
 sq.exec(fs.readFileSync(new URL('../migrations/0003_assistant.sql', import.meta.url),'utf8'));
-sq.exec(`INSERT INTO villas VALUES('v1','org1','Sam Villa Riverside',3500000,4500000,1,15,'');
-INSERT INTO villas VALUES('vX','org2','Other',1,1,1,1,'');
-INSERT INTO bookings VALUES('b1','v1','airbnb','Minh','', '2026-12-20','2026-12-22',8,9000000,8000000,'confirmed','',datetime('now'),datetime('now'));
-INSERT INTO bookings VALUES('bX','vX','airbnb','Secret','', '2026-12-20','2026-12-22',8,1,1,'confirmed','',datetime('now'),datetime('now'));
-INSERT INTO villa_prices VALUES('p1','v1','2027-02-05','2027-02-10',8000000,'Tết');`);
+sq.exec(`INSERT INTO villas VALUES('v1','org1','sam','Sam Villa Riverside','f','Asia/Ho_Chi_Minh',3500000,1,24,'{"weekendPrice":4500000,"maxGuests":15}');
+INSERT INTO villas VALUES('vX','org2','o','Other','f','Asia/Ho_Chi_Minh',1,1,24,'{}');
+INSERT INTO bookings VALUES('b1','v1','airbnb','confirmed','2026-12-20','2026-12-22',NULL,'Minh','',8,0,9000000,'',NULL,datetime('now'),datetime('now'));
+INSERT INTO bookings VALUES('b2','v1','direct','pending','2027-01-10','2027-01-12','2020-01-01T00:00:00Z','Hết hạn','',2,0,1,'',NULL,datetime('now'),datetime('now'));
+INSERT INTO bookings VALUES('bX','vX','airbnb','confirmed','2026-12-20','2026-12-22',NULL,'Secret','',8,0,1,'',NULL,datetime('now'),datetime('now'));`);
+for (const d of ['2027-02-05','2027-02-06','2027-02-07','2027-02-08','2027-02-09','2027-02-10']) sq.prepare("INSERT INTO prices VALUES('v1',?,8000000)").run(d);
 // D1 shim
-const DB = { prepare(sql){ const st=sq.prepare(sql); let a=[]; return { bind(...x){a=x.map(v=>v===undefined?null:v);return this;}, async all(){return {results: st.reader? st.all(...a):[]};}, async first(){return st.get(...a)||null;}, async run(){const r=st.run(...a);return {meta:{changes:r.changes}};} }; } };
+const DB = { async batch(st){ for (const x of st) await x.run(); }, prepare(sql){ const st=sq.prepare(sql); let a=[]; return { bind(...x){a=x.map(v=>v===undefined?null:v);return this;}, async all(){return {results: st.reader? st.all(...a):[]};}, async first(){return st.get(...a)||null;}, async run(){const r=st.run(...a);return {meta:{changes:r.changes}};} }; } };
 
 // Scripted fake Claude
 let script=[]; const calls=[];
@@ -36,11 +37,11 @@ script=[
  p=>msg([{type:'text',text:'Em đã khóa lịch 24 đến 26.'}],'end_turn')];
 let r=await call('/chat',{text:'khóa lịch 24-26'});
 console.log('1', r);
-const res0=JSON.parse(seen[0].content); assert.equal(res0.so_don,1); assert.equal(res0.don[0].khach,'Minh');
+const res0=JSON.parse(seen[0].content); assert.equal(res0.so_don,2); assert.equal(res0.don[0].khach,'Minh');
 assert.equal(JSON.parse(seen[1].content).con_trong,false);
 assert(calls[0].messages[0].content[0].text.includes('2026-12-19'));
 assert.equal(calls[0].model,'claude-haiku-5-5');
-assert.equal(sq.prepare("select count(*) c from bookings where status='blocked'").get().c,1);
+assert.equal(sq.prepare("select count(*) c from bookings where source='block' and status='confirmed'").get().c,1);
 const conv=r.conversationId;
 
 // 2. quote + add booking needs confirm
@@ -57,7 +58,7 @@ assert.equal(sq.prepare("select count(*) c from bookings where guest_name='Lan'"
 let c=await call('/confirm',{actionId:r.actions[0].id},{userId:'u9',orgId:'org2'}); assert.equal(c.ok,false);
 c=await call('/confirm',{actionId:r.actions[0].id}); console.log('confirm',c); assert(c.ok);
 c=await call('/confirm',{actionId:r.actions[0].id}); assert.equal(c.ok,false); // double click
-assert.equal(sq.prepare("select total_amount t from bookings where guest_name='Lan'").get().t,19500000);
+assert.equal(sq.prepare("select total t from bookings where guest_name='Lan'").get().t,19500000);
 
 // 3. next turn reports decision; cancel booking b1 flow -> skip
 script=[
@@ -77,7 +78,7 @@ script=[
 r=await call('/chat',{conversationId:conv,text:'báo cáo tháng 12, giá cuối tuần 5 triệu, viết bài tết'});
 console.log('4', JSON.parse(seen[0].content), seen[1].content, r.actions);
 c=await call('/confirm',{actionId:r.actions[0].id}); assert(c.ok);
-assert.equal(sq.prepare("select weekend_price w from villas where id='v1'").get().w,5000000);
+assert.equal(sq.prepare("select json_extract(config,'$.weekendPrice') w from villas where id='v1'").get().w,5000000);
 assert.equal(sq.prepare("select count(*) c from assistant_drafts").get().c,1);
 // conversation saved append-only, history replayed with thinking block
 const saved=JSON.parse(sq.prepare('select messages_json m from assistant_conversations').get().m);

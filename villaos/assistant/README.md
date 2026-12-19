@@ -3,9 +3,10 @@
 Chủ villa nói tiếng Việt → trình duyệt chuyển giọng thành chữ (Web Speech API, miễn phí) → `/api/assistant/chat` → Claude Haiku 5.5 dùng công cụ để làm việc trên dữ liệu villa → trả lời ngắn, trình duyệt đọc to.
 
 ## Gắn vào app
-- Máy chủ: `handleAssistantRequest(req, env, ctx, auth)` cho `/api/assistant/*`, `auth = { userId, orgId, role }` đã kiểm. Cần `env.DB` (D1), `env.ANTHROPIC_API_KEY`; tùy chọn `env.ASSISTANT_MODEL` (mặc định `claude-haiku-5-5`). Gói npm: `@anthropic-ai/sdk`.
+- Máy chủ: `assistantRoute(req, env, ctx, auth)` trong `route.js` (bọc `handleAssistantRequest`) cho `/api/assistant/*`, `auth = { userId, orgId, role }` đã kiểm. Cần `env.DB` (D1), `env.ANTHROPIC_API_KEY`; tùy chọn `env.ASSISTANT_MODEL` (mặc định `claude-haiku-5-5`). Gói npm: `@anthropic-ai/sdk`.
 - Giao diện: `public/assistant.js` → `<villa-assistant api="/api/assistant"></villa-assistant>`.
-- Bảng: `migrations/0003_assistant.sql`. Mọi SQL ở `store-d1.js` (đổi tên cột villas/bookings ở đó khi lược đồ lịch-đặt phòng chốt).
+- Bảng: `migrations/0003_assistant.sql`. Mọi SQL ở `store-d1.js`, theo lược đồ `0002_booking.sql` (villas, prices, bookings). Ghi đơn và khóa lịch qua `createBooking`/`findClashes` của `villaos/booking`: gắn bằng `route.js` (`assistantRoute`).
+- Giá cuối tuần lưu ở `villas.config.weekendPrice`.
 
 ## Công cụ (14)
 - Xem, chạy ngay: danh_sach_villa, xem_dat_phong, kiem_tra_lich_trong, bao_gia, bao_cao, xem_ban_nhap.

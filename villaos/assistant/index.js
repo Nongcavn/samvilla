@@ -126,7 +126,7 @@ export async function confirmAction({ store, auth, actionId, now }) {
 export async function handleAssistantRequest(req, env, ctx, auth, deps = {}) {
   const url = new URL(req.url);
   const path = url.pathname.replace(/^\/api\/assistant/, '');
-  const store = deps.store || d1Store(env.DB);
+  const store = deps.store || d1Store(env.DB, deps.booking);
   if (req.method !== 'POST') return json({ error: 'Method not allowed' }, 405);
   let body;
   try { body = await req.json(); } catch { return json({ error: 'JSON không hợp lệ' }, 400); }

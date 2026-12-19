@@ -1,88 +1,151 @@
-// Lớp truy cập dữ liệu cho trợ lý. MỌI câu SQL của trợ lý nằm trong file này,
-// nên khi luồng lịch-đặt phòng chốt lược đồ bảng villas/bookings, chỉ cần sửa ở đây.
-// Mọi hàm đều nhận orgId và lọc theo orgId.
+// Lớp truy cập dữ liệu cho trợ lý. MỌI câu SQL của trợ lý nằm trong file này.
+// Lược đồ theo villaos/migrations/0002_booking.sql (luồng lịch-đặt phòng):
+//   villas(id, org_id, slug, name, feed_token, timezone, base_price, min_nights, hold_hours, config JSON)
+//   prices(villa_id, date, price)                       -- giá riêng từng ngày, PK (villa_id, date)
+//   bookings(id, villa_id, source, status, check_in, check_out, hold_until, guest_name, guest_phone,
+//            adults, children, total, note, ical_uid, created_at, updated_at)
+//   source: mã kênh ('airbnb', 'agoda-…') | 'direct' | 'block';  status: confirmed | pending | cancelled | declined
+//   Khóa lịch = source 'block', status 'confirmed'. pending chỉ chiếm lịch khi hold_until còn hạn.
+// GHI đặt phòng / khóa lịch đi qua createBooking + findClashes của villaos/booking (kiểm tra trùng nguyên tử),
+// truyền vào qua tham số `booking` (xem route.js). Không có thì dùng bản dự phòng bên dưới (chỉ cho kiểm thử).
 //
-// Lược đồ đang giả định (đổi tên cột ở COL nếu khác):
-//   villas(id, org_id, name, base_price, weekend_price, min_nights, max_guests, description)
-//   villa_prices(id, villa_id, date_from, date_to, price, label)      -- giá dịp đặc biệt
-//   bookings(id, villa_id, source, guest_name, guest_phone, check_in, check_out, guests,
-//            total_amount, net_amount, status, notes, created_at, updated_at)
-//   status: pending | confirmed | cancelled | blocked
+// Hàm trả dữ liệu đã chuẩn hóa cho tools.js:
+//   villa:   { id, name, base_price, weekend_price, min_nights, max_guests, description }
+//   booking: { id, villa_id, villa_name, source, guest_name, guest_phone, check_in, check_out, guests, adults, children,
+//              total_amount, net_amount, status (pending|confirmed|cancelled|blocked), notes }
+// Mọi hàm nhận orgId và lọc theo orgId.
 
 export const STATUS = { PENDING: 'pending', CONFIRMED: 'confirmed', CANCELLED: 'cancelled', BLOCKED: 'blocked' };
 
 const uid = (p) => p + '_' + crypto.randomUUID().replace(/-/g, '').slice(0, 16);
+const parse = (s) => { try { return JSON.parse(s || '{}') || {}; } catch { return {}; } };
+const addDays = (s, n) => { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 
-export function d1Store(db) {
+function normVilla(r) {
+  if (!r) return null;
+  const c = parse(r.config);
+  return {
+    id: r.id, name: r.name, base_price: r.base_price, min_nights: r.min_nights,
+    weekend_price: c.weekendPrice ?? null,
+    max_guests: c.maxGuests ?? null,
+    description: (c.lead && (c.lead.vi || c.lead.en)) || '',
+  };
+}
+function normBooking(r) {
+  if (!r) return null;
+  return {
+    id: r.id, villa_id: r.villa_id, villa_name: r.villa_name, source: r.source,
+    guest_name: r.guest_name, guest_phone: r.guest_phone, check_in: r.check_in, check_out: r.check_out,
+    adults: r.adults, children: r.children,
+    guests: (r.adults || r.children) ? (r.adults || 0) + (r.children || 0) : null,
+    total_amount: r.total, net_amount: null,
+    status: r.source === 'block' && r.status === 'confirmed' ? STATUS.BLOCKED : r.status,
+    notes: r.note || '',
+  };
+}
+// Đơn đang chiếm lịch: confirmed, hoặc pending còn hạn giữ chỗ.
+const ACTIVE = `(b.status = 'confirmed' OR (b.status = 'pending' AND (b.hold_until IS NULL OR b.hold_until > ?)))`;
+const BK_COLS = `b.id, b.villa_id, v.name AS villa_name, b.source, b.status, b.check_in, b.check_out, b.hold_until,
+                 b.guest_name, b.guest_phone, b.adults, b.children, b.total, b.note`;
+
+export function d1Store(db, booking = null) {
   const all = async (sql, ...args) => (await db.prepare(sql).bind(...args).all()).results || [];
   const first = (sql, ...args) => db.prepare(sql).bind(...args).first();
   const run = (sql, ...args) => db.prepare(sql).bind(...args).run();
+  const nowIso = () => new Date().toISOString();
+  const ownVilla = (orgId, villaId) => first('SELECT id FROM villas WHERE org_id = ? AND id = ?', orgId, villaId);
 
   return {
     /* ---------- villa & giá ---------- */
-    listVillas: (orgId) =>
-      all('SELECT id, name, base_price, weekend_price, min_nights, max_guests, description FROM villas WHERE org_id = ? ORDER BY name', orgId),
+    listVillas: async (orgId) =>
+      (await all('SELECT id, name, base_price, min_nights, config FROM villas WHERE org_id = ? ORDER BY name', orgId)).map(normVilla),
 
-    getVilla: (orgId, villaId) =>
-      first('SELECT id, name, base_price, weekend_price, min_nights, max_guests, description FROM villas WHERE org_id = ? AND id = ?', orgId, villaId),
-
-    listSpecialPrices: (orgId, villaId, from, to) =>
-      all(`SELECT p.id, p.date_from, p.date_to, p.price, p.label FROM villa_prices p JOIN villas v ON v.id = p.villa_id
-           WHERE v.org_id = ? AND p.villa_id = ? AND p.date_to >= ? AND p.date_from <= ? ORDER BY p.date_from`, orgId, villaId, from, to),
+    /** Giá riêng từng ngày trong [from, to) dưới dạng khoảng một ngày. */
+    listSpecialPrices: async (orgId, villaId, from, to) =>
+      (await all(`SELECT p.date, p.price FROM prices p JOIN villas v ON v.id = p.villa_id
+                  WHERE v.org_id = ? AND p.villa_id = ? AND p.date >= ? AND p.date < ? ORDER BY p.date`, orgId, villaId, from, to))
+        .map((p) => ({ date_from: p.date, date_to: p.date, price: p.price, label: 'riêng' })),
 
     updateBasePrice: async (orgId, villaId, field, price) => {
-      if (!['base_price', 'weekend_price'].includes(field)) throw new Error('bad field');
-      await run(`UPDATE villas SET ${field} = ? WHERE org_id = ? AND id = ?`, price, orgId, villaId);
+      if (field === 'base_price') return run('UPDATE villas SET base_price = ? WHERE org_id = ? AND id = ?', price, orgId, villaId);
+      if (field === 'weekend_price') return run(`UPDATE villas SET config = json_set(COALESCE(config, '{}'), '$.weekendPrice', ?) WHERE org_id = ? AND id = ?`, price, orgId, villaId);
+      throw new Error('bad field');
     },
 
-    addSpecialPrice: async (orgId, villaId, from, to, price, label) => {
-      const v = await first('SELECT id FROM villas WHERE org_id = ? AND id = ?', orgId, villaId);
-      if (!v) throw new Error('Không tìm thấy villa');
-      const id = uid('vp');
-      await run('INSERT INTO villa_prices (id, villa_id, date_from, date_to, price, label) VALUES (?, ?, ?, ?, ?, ?)', id, villaId, from, to, price, label || '');
-      return id;
+    /** Đặt giá riêng cho mọi ngày từ `from` tới hết `to` (bao gồm). */
+    addSpecialPrice: async (orgId, villaId, from, to, price) => {
+      if (!(await ownVilla(orgId, villaId))) throw new Error('Không tìm thấy villa');
+      const stmts = [];
+      for (let d = from; d <= to; d = addDays(d, 1)) {
+        stmts.push(db.prepare('INSERT INTO prices (villa_id, date, price) VALUES (?, ?, ?) ON CONFLICT(villa_id, date) DO UPDATE SET price = excluded.price').bind(villaId, d, price));
+      }
+      if (stmts.length) await db.batch(stmts);
+      return stmts.length;
     },
 
     /* ---------- đặt phòng ---------- */
-    listBookings: (orgId, { villaId, from, to, status } = {}) => {
+    listBookings: async (orgId, { villaId, from, to, status } = {}) => {
       const where = ['v.org_id = ?'], args = [orgId];
       if (villaId) { where.push('b.villa_id = ?'); args.push(villaId); }
       if (from) { where.push('b.check_out > ?'); args.push(from); }
       if (to) { where.push('b.check_in < ?'); args.push(to); }
-      if (status) { where.push('b.status = ?'); args.push(status); }
-      return all(`SELECT b.id, b.villa_id, v.name AS villa_name, b.source, b.guest_name, b.guest_phone, b.check_in, b.check_out,
-                         b.guests, b.total_amount, b.net_amount, b.status, b.notes
-                  FROM bookings b JOIN villas v ON v.id = b.villa_id
-                  WHERE ${where.join(' AND ')} ORDER BY b.check_in LIMIT 200`, ...args);
+      if (status === STATUS.BLOCKED) where.push(`b.source = 'block' AND b.status = 'confirmed'`);
+      else if (status) { where.push(`b.status = ? AND b.source != 'block'`); args.push(status); }
+      else where.push(`b.status != 'declined'`);
+      return (await all(`SELECT ${BK_COLS} FROM bookings b JOIN villas v ON v.id = b.villa_id
+                         WHERE ${where.join(' AND ')} ORDER BY b.check_in LIMIT 200`, ...args)).map(normBooking);
     },
 
-    getBooking: (orgId, bookingId) =>
-      first(`SELECT b.* FROM bookings b JOIN villas v ON v.id = b.villa_id WHERE v.org_id = ? AND b.id = ?`, orgId, bookingId),
+    getBooking: async (orgId, bookingId) =>
+      normBooking(await first(`SELECT ${BK_COLS} FROM bookings b JOIN villas v ON v.id = b.villa_id WHERE v.org_id = ? AND b.id = ?`, orgId, bookingId)),
 
-    /** Đơn còn hiệu lực (kể cả khóa lịch) giao với [from, to). */
-    overlapping: (orgId, villaId, from, to, exceptId) =>
-      all(`SELECT b.id, b.source, b.guest_name, b.check_in, b.check_out, b.status FROM bookings b JOIN villas v ON v.id = b.villa_id
-           WHERE v.org_id = ? AND b.villa_id = ? AND b.status != 'cancelled' AND b.check_in < ? AND b.check_out > ? AND b.id != ?`,
-        orgId, villaId, to, from, exceptId || ''),
+    /** Đơn đang chiếm lịch giao với [from, to). */
+    overlapping: async (orgId, villaId, from, to, exceptId) => {
+      if (!(await ownVilla(orgId, villaId))) return [];
+      if (booking) {
+        const rows = await booking.findClashes(db, villaId, from, to);
+        return (rows || []).filter((b) => b.id !== exceptId).map(normBooking);
+      }
+      return (await all(`SELECT ${BK_COLS} FROM bookings b JOIN villas v ON v.id = b.villa_id
+                         WHERE v.org_id = ? AND b.villa_id = ? AND ${ACTIVE} AND b.check_in < ? AND b.check_out > ? AND b.id != ?`,
+        orgId, villaId, nowIso(), to, from, exceptId || '')).map(normBooking);
+    },
 
+    /** Tạo đơn hoặc khóa lịch (status 'blocked'). Trả mã đơn, hoặc null nếu trùng lịch. */
     createBooking: async (orgId, b) => {
-      const v = await first('SELECT id FROM villas WHERE org_id = ? AND id = ?', orgId, b.villa_id);
-      if (!v) throw new Error('Không tìm thấy villa');
+      if (!(await ownVilla(orgId, b.villa_id))) throw new Error('Không tìm thấy villa');
+      const isBlock = b.status === STATUS.BLOCKED;
+      const row = {
+        villaId: b.villa_id, source: isBlock ? 'block' : (b.source || 'direct'), status: isBlock ? 'confirmed' : (b.status || 'pending'),
+        checkIn: b.check_in, checkOut: b.check_out, guestName: b.guest_name || '', guestPhone: b.guest_phone || '',
+        adults: b.adults ?? b.guests ?? null, children: b.children ?? 0, total: b.total_amount ?? null, note: b.notes || '',
+        holdUntil: null, // đơn chủ villa tự nhập: giữ chỗ tới khi chủ hủy, không tự hết hạn
+      };
+      if (booking) {
+        const r = await booking.createBooking(db, row);
+        if (!r) return null;
+        return typeof r === 'string' ? r : r.id;
+      }
+      // Bản dự phòng (kiểm thử): kiểm tra trùng + chèn trong một câu lệnh.
       const id = uid('bk');
-      await run(`INSERT INTO bookings (id, villa_id, source, guest_name, guest_phone, check_in, check_out, guests, total_amount, net_amount, status, notes, created_at, updated_at)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now'))`,
-        id, b.villa_id, b.source || 'direct', b.guest_name || '', b.guest_phone || '', b.check_in, b.check_out,
-        b.guests || null, b.total_amount ?? null, b.net_amount ?? null, b.status || STATUS.PENDING, b.notes || '');
-      return id;
+      const res = await run(`INSERT INTO bookings (id, villa_id, source, status, check_in, check_out, hold_until, guest_name, guest_phone, adults, children, total, note, created_at, updated_at)
+        SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'), datetime('now')
+        WHERE NOT EXISTS (SELECT 1 FROM bookings b WHERE b.villa_id = ? AND ${ACTIVE} AND b.check_in < ? AND b.check_out > ?)`,
+        id, row.villaId, row.source, row.status, row.checkIn, row.checkOut, row.holdUntil, row.guestName, row.guestPhone,
+        row.adults, row.children, row.total, row.note, row.villaId, nowIso(), row.checkOut, row.checkIn);
+      return res.meta && res.meta.changes ? id : null;
     },
 
     updateBooking: async (orgId, bookingId, patch) => {
-      const allowed = ['status', 'notes', 'guest_name', 'guest_phone', 'guests', 'total_amount', 'net_amount', 'check_in', 'check_out'];
-      const keys = Object.keys(patch).filter((k) => allowed.includes(k));
+      const map = { status: 'status', notes: 'note', guest_name: 'guest_name', guest_phone: 'guest_phone', total_amount: 'total' };
+      const p = { ...patch };
+      if (p.status === STATUS.BLOCKED) delete p.status;
+      const keys = Object.keys(p).filter((k) => map[k]);
+      if (p.status === STATUS.CONFIRMED) keys.push('hold_until');
       if (!keys.length) return;
-      await run(`UPDATE bookings SET ${keys.map((k) => k + ' = ?').join(', ')}, updated_at = datetime('now')
-                 WHERE id = ? AND villa_id IN (SELECT id FROM villas WHERE org_id = ?)`,
-        ...keys.map((k) => patch[k]), bookingId, orgId);
+      const vals = keys.map((k) => (k === 'hold_until' ? null : p[k]));
+      await run(`UPDATE bookings SET ${keys.map((k) => (map[k] || k) + ' = ?').join(', ')}, updated_at = datetime('now')
+                 WHERE id = ? AND villa_id IN (SELECT id FROM villas WHERE org_id = ?)`, ...vals, bookingId, orgId);
     },
 
     /* ---------- bản nháp ---------- */

@@ -9,7 +9,8 @@ const vnd = (n) => (n == null || n === '' ? '?' : Number(n).toLocaleString('vi-V
 const addDays = (s, n) => { const d = new Date(s + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
 const nightsBetween = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / 864e5);
 const SOURCE_VI = { airbnb: 'Airbnb', agoda: 'Agoda', booking: 'Booking.com', direct: 'trực tiếp', block: 'khóa lịch' };
-const STATUS_VI = { pending: 'chờ cọc', confirmed: 'đã xác nhận', cancelled: 'đã hủy', blocked: 'khóa lịch' };
+const STATUS_VI = { pending: 'chờ cọc', confirmed: 'đã xác nhận', cancelled: 'đã hủy', declined: 'đã từ chối', blocked: 'khóa lịch' };
+const srcVi = (s) => SOURCE_VI[s] || SOURCE_VI[String(s || '').split('-')[0]] || s;
 
 class ToolError extends Error {}
 const fail = (m) => { throw new ToolError(m); };
@@ -40,7 +41,7 @@ async function quote(ctx, villa, a, b) {
     const wd = new Date(d + 'T00:00:00Z').getUTCDay();
     const weekend = wd === 5 || wd === 6; // tối thứ Sáu, thứ Bảy
     const price = sp ? sp.price : (weekend ? (villa.weekend_price || villa.base_price) : villa.base_price);
-    nights.push({ ngay: d, gia: price, loai: sp ? 'dịp ' + (sp.label || 'đặc biệt') : (weekend ? 'cuối tuần' : 'ngày thường') });
+    nights.push({ ngay: d, gia: price, loai: sp ? 'giá riêng' : (weekend ? 'cuối tuần' : 'ngày thường') });
   }
   return { nights, total: nights.reduce((s, n) => s + Number(n.gia || 0), 0) };
 }
@@ -52,7 +53,7 @@ async function findBooking(ctx, ma) {
 }
 
 const brief = (b) => ({
-  ma: b.id, villa: b.villa_name, nguon: SOURCE_VI[b.source] || b.source, khach: b.guest_name, sdt: b.guest_phone || undefined,
+  ma: b.id, villa: b.villa_name, nguon: srcVi(b.source), khach: b.guest_name, sdt: b.guest_phone || undefined,
   den: b.check_in, di: b.check_out, dem: nightsBetween(b.check_in, b.check_out), so_khach: b.guests,
   tong_tien: b.total_amount, thuc_nhan: b.net_amount, trang_thai: STATUS_VI[b.status] || b.status, ghi_chu: b.notes || undefined,
 });
@@ -113,7 +114,7 @@ export const TOOLS = [
   },
   {
     name: 'bao_cao',
-    description: 'Báo cáo kinh doanh trong khoảng ngày: số đêm đã bán, công suất phòng, doanh thu thực nhận theo kênh, số đơn hủy.',
+    description: 'Báo cáo kinh doanh trong khoảng ngày: số đêm đã bán, công suất phòng, doanh thu theo kênh, số đơn hủy.',
     input_schema: obj({ tu_ngay: S('YYYY-MM-DD'), den_ngay: S('YYYY-MM-DD (không tính ngày này)'), villa: VILLA }, ['tu_ngay', 'den_ngay']),
     run: async (ctx, i) => {
       checkRange(i.tu_ngay, i.den_ngay);
@@ -121,24 +122,25 @@ export const TOOLS = [
       const villas = villa ? [villa] : await ctx.store.listVillas(ctx.orgId);
       const rows = await ctx.store.listBookings(ctx.orgId, { villaId: villa && villa.id, from: i.tu_ngay, to: i.den_ngay });
       const span = nightsBetween(i.tu_ngay, i.den_ngay);
-      const byChannel = {}; let sold = 0, revenue = 0, cancelled = 0, blocked = 0;
+      const byChannel = {}; let sold = 0, revenue = 0, cancelled = 0, blocked = 0, pending = 0;
       for (const b of rows) {
-        if (b.status === STATUS.CANCELLED) { cancelled++; continue; }
+        if (b.status === STATUS.CANCELLED || b.status === 'declined') { cancelled++; continue; }
+        if (b.status === STATUS.PENDING) { pending++; continue; }
         const a = b.check_in > i.tu_ngay ? b.check_in : i.tu_ngay, z = b.check_out < i.den_ngay ? b.check_out : i.den_ngay;
         const n = Math.max(0, nightsBetween(a, z));
         if (b.status === STATUS.BLOCKED) { blocked += n; continue; }
         const total = nightsBetween(b.check_in, b.check_out) || 1;
-        const money = Math.round(Number(b.net_amount ?? b.total_amount ?? 0) * n / total); // chia theo số đêm nằm trong kỳ
+        const money = Math.round(Number(b.total_amount || 0) * n / total); // chia theo số đêm nằm trong kỳ
         sold += n; revenue += money;
-        const k = SOURCE_VI[b.source] || b.source;
+        const k = srcVi(b.source);
         byChannel[k] = byChannel[k] || { don: 0, dem: 0, tien: 0 };
         byChannel[k].don++; byChannel[k].dem += n; byChannel[k].tien += money;
       }
       const capacity = span * villas.length;
       return {
         ky: i.tu_ngay + ' → ' + i.den_ngay, dem_da_ban: sold, dem_khoa: blocked, cong_suat: capacity ? Math.round(sold * 100 / capacity) + '%' : '?',
-        doanh_thu_thuc_nhan: revenue, doanh_thu_chu: vnd(revenue), theo_kenh: byChannel, don_huy: cancelled,
-        ghi_chu: 'Doanh thu dùng tiền thực nhận (nếu thiếu thì tổng tiền), chia theo số đêm nằm trong kỳ.',
+        doanh_thu: revenue, doanh_thu_chu: vnd(revenue), theo_kenh: byChannel, don_huy: cancelled, don_cho_coc_chua_tinh: pending,
+        ghi_chu: 'Doanh thu là tổng tiền đơn (chưa trừ hoa hồng kênh), chia theo số đêm nằm trong kỳ. Đơn OTA thiếu tiền thì tính 0.',
       };
     },
   },
@@ -160,6 +162,7 @@ export const TOOLS = [
       const clash = await ctx.store.overlapping(ctx.orgId, v.id, i.ngay_den, i.ngay_di);
       if (clash.length) fail('Không khóa được: trùng ' + clash.map((b) => b.id + ' ' + (b.guest_name || STATUS_VI[b.status]) + ' ' + b.check_in + '→' + b.check_out).join('; '));
       const id = await ctx.store.createBooking(ctx.orgId, { villa_id: v.id, source: 'block', guest_name: '', check_in: i.ngay_den, check_out: i.ngay_di, status: STATUS.BLOCKED, notes: i.ly_do || '' });
+      if (!id) fail('Không khóa được: lịch vừa có đơn khác.');
       return { ok: true, ma: id, villa: v.name, nhac: 'Nhớ chặn cùng ngày trên Airbnb/Agoda nếu villa đang mở bán ở đó.' };
     },
   },
@@ -209,7 +212,7 @@ export const TOOLS = [
     input_schema: obj({
       ten_khach: S('Tên khách'), sdt: S('Số điện thoại'), ngay_den: S('YYYY-MM-DD'), ngay_di: S('YYYY-MM-DD'),
       so_khach: N('Số khách'), nguon: S('Kênh', { enum: ['direct', 'airbnb', 'agoda', 'booking'] }),
-      tong_tien: N('Tổng tiền khách trả (VND). Bỏ trống thì tính theo bảng giá.'), tien_thuc_nhan: N('Tiền chủ thực nhận sau hoa hồng (VND)'),
+      tong_tien: N('Tổng tiền khách trả (VND). Bỏ trống thì tính theo bảng giá.'),
       trang_thai: S('pending = chờ cọc, confirmed = đã nhận cọc', { enum: ['pending', 'confirmed'] }), ghi_chu: S('Ghi chú'), villa: VILLA,
     }, ['ten_khach', 'ngay_den', 'ngay_di']),
     prepare: async (ctx, i) => {
@@ -221,7 +224,7 @@ export const TOOLS = [
       if (input.tong_tien == null) input.tong_tien = (await quote(ctx, v, i.ngay_den, i.ngay_di)).total;
       return {
         input,
-        summary: `Thêm đơn ${SOURCE_VI[input.nguon]}: ${i.ten_khach}${i.so_khach ? ', ' + i.so_khach + ' khách' : ''}, ${i.ngay_den} → ${i.ngay_di} (${nightsBetween(i.ngay_den, i.ngay_di)} đêm), ${vnd(input.tong_tien)}, ${STATUS_VI[input.trang_thai]} – ${v.name}`,
+        summary: `Thêm đơn ${srcVi(input.nguon)}: ${i.ten_khach}${i.so_khach ? ', ' + i.so_khach + ' khách' : ''}, ${i.ngay_den} → ${i.ngay_di} (${nightsBetween(i.ngay_den, i.ngay_di)} đêm), ${vnd(input.tong_tien)}, ${STATUS_VI[input.trang_thai]} – ${v.name}`,
       };
     },
     run: async (ctx, i) => {
@@ -229,8 +232,9 @@ export const TOOLS = [
       if (clash.length) fail('Lịch vừa bị chiếm bởi ' + clash.map((b) => b.id).join(', '));
       const id = await ctx.store.createBooking(ctx.orgId, {
         villa_id: i.villa, source: i.nguon, guest_name: i.ten_khach, guest_phone: i.sdt, check_in: i.ngay_den, check_out: i.ngay_di,
-        guests: i.so_khach, total_amount: i.tong_tien, net_amount: i.tien_thuc_nhan ?? (i.nguon === 'direct' ? i.tong_tien : null), status: i.trang_thai, notes: i.ghi_chu,
+        guests: i.so_khach, total_amount: i.tong_tien, status: i.trang_thai, notes: i.ghi_chu,
       });
+      if (!id) fail('Lịch vừa bị chiếm, chưa thêm được đơn.');
       return 'Đã thêm đơn ' + id + '.' + (i.nguon === 'direct' ? ' Nhớ chặn ngày này trên Airbnb/Agoda.' : '');
     },
   },
@@ -241,7 +245,7 @@ export const TOOLS = [
     input_schema: obj({ ma: S('Mã đơn'), tien_coc: N('Số tiền cọc đã nhận (VND)') }, ['ma']),
     prepare: async (ctx, i) => {
       const b = await findBooking(ctx, i.ma);
-      if (b.status === STATUS.CANCELLED || b.status === STATUS.BLOCKED) fail('Đơn này đang ' + STATUS_VI[b.status] + '.');
+      if (b.status !== STATUS.PENDING && b.status !== STATUS.CONFIRMED) fail('Đơn này đang ' + STATUS_VI[b.status] + '.');
       return { input: i, summary: `Xác nhận đã nhận cọc${i.tien_coc ? ' ' + vnd(i.tien_coc) : ''} cho đơn ${b.guest_name} ${b.check_in} → ${b.check_out}` };
     },
     run: async (ctx, i) => {
@@ -258,15 +262,15 @@ export const TOOLS = [
     input_schema: obj({ ma: S('Mã đơn'), ly_do: S('Lý do hủy') }, ['ma']),
     prepare: async (ctx, i) => {
       const b = await findBooking(ctx, i.ma);
-      if (b.status === STATUS.CANCELLED) fail('Đơn này đã hủy rồi.');
+      if (b.status === STATUS.CANCELLED || b.status === 'declined') fail('Đơn này đã hủy rồi.');
       if (b.status === STATUS.BLOCKED) fail('Đây là khóa lịch, dùng mo_khoa_lich.');
-      return { input: i, summary: `HỦY đơn ${SOURCE_VI[b.source] || b.source} của ${b.guest_name}, ${b.check_in} → ${b.check_out}${i.ly_do ? ' (' + i.ly_do + ')' : ''}` };
+      return { input: i, summary: `HỦY đơn ${srcVi(b.source)} của ${b.guest_name}, ${b.check_in} → ${b.check_out}${i.ly_do ? ' (' + i.ly_do + ')' : ''}` };
     },
     run: async (ctx, i) => {
       const b = await findBooking(ctx, i.ma);
       const notes = (b.notes ? b.notes + '\n' : '') + '[' + ctx.today + '] Hủy' + (i.ly_do ? ': ' + i.ly_do : '');
       await ctx.store.updateBooking(ctx.orgId, b.id, { status: STATUS.CANCELLED, notes });
-      return 'Đã hủy đơn ' + b.id + '.' + (b.source !== 'direct' ? ' Đơn OTA thì còn phải hủy trên ' + (SOURCE_VI[b.source] || b.source) + '.' : '');
+      return 'Đã hủy đơn ' + b.id + '.' + (b.source !== 'direct' ? ' Đơn OTA thì còn phải hủy trên ' + srcVi(b.source) + '.' : '');
     },
   },
   {
