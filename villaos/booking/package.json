@@ -1,0 +1,22 @@
+{
+  "name": "@villaos/booking",
+  "private": true,
+  "version": "0.1.0",
+  "description": "VillaOS - lịch và đặt phòng: đồng bộ iCal Airbnb/Agoda/Booking, chống trùng lịch, trang đặt phòng trực tiếp cho từng villa",
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "dev": "vite-node --config vitest.config.ts scripts/dev-server.ts"
+  },
+  "dependencies": {
+    "hono": "^4.6.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250101.0",
+    "@types/node": "^26.6.12",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}
