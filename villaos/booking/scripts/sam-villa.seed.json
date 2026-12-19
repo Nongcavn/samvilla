@@ -1,0 +1,259 @@
+{
+ "villa": {
+  "id": "sam-riverside",
+  "slug": "sam-riverside",
+  "name": "Sam Villa Riverside",
+  "base_price": 8000000,
+  "min_nights": 1,
+  "hold_hours": 12,
+  "config": {
+   "lead": {
+    "vi": "Villa nguyên căn 5 phòng ngủ có hồ bơi riêng, cách biển Mỹ Khê vài phút. Đặt thẳng với chủ nhà, không qua nền tảng.",
+    "en": "A private 5-bedroom villa with its own pool, minutes from My Khe Beach. Book directly with the owner, no platform in between."
+   },
+   "facts": {
+    "vi": [
+     "5 phòng ngủ",
+     "6 giường cỡ King",
+     "12 người lớn + 4 trẻ em",
+     "Hồ bơi riêng",
+     "Ngũ Hành Sơn, Đà Nẵng"
+    ],
+    "en": [
+     "5 bedrooms",
+     "6 king-size beds",
+     "12 adults + 4 children",
+     "Private pool",
+     "Ngu Hanh Son, Da Nang"
+    ]
+   },
+   "address": "24 Nước Mặn 2, Ngũ Hành Sơn, Đà Nẵng",
+   "heroPhoto": "https://nongcavn.github.io/samvilla/photos/p02.jpg",
+   "photos": [
+    {
+     "src": "https://nongcavn.github.io/samvilla/photos/p01.jpg",
+     "vi": "Cổng vào Sam Villa",
+     "en": "Villa entrance"
+    },
+    {
+     "src": "https://nongcavn.github.io/samvilla/photos/p03.jpg",
+     "vi": "Hồ bơi và sân gỗ",
+     "en": "Pool deck"
+    },
+    {
+     "src": "https://nongcavn.github.io/samvilla/photos/p04.jpg",
+     "vi": "Phòng khách",
+     "en": "Living room"
+    },
+    {
+     "src": "https://nongcavn.github.io/samvilla/photos/p05.jpg",
+     "vi": "Phòng sinh hoạt có đàn piano",
+     "en": "Lounge with piano"
+    },
+    {
+     "src": "https://nongcavn.github.io/samvilla/photos/p06.jpg",
+     "vi": "Bếp mở nhìn ra hồ bơi",
+     "en": "Open kitchen by the pool"
+    },
+    {
+     "src": "https://nongcavn.github.io/samvilla/photos/p07.jpg",
+     "vi": "Bàn ăn cho cả đoàn",
+     "en": "Dining for the whole group"
+    },
+    {
+     "src": "https://nongcavn.github.io/samvilla/photos/p08.jpg",
+     "vi": "Phòng ngủ giường King",
+     "en": "King bedroom"
+    },
+    {
+     "src": "https://nongcavn.github.io/samvilla/photos/p09.jpg",
+     "vi": "Phòng ngủ giường King",
+     "en": "King bedroom"
+    },
+    {
+     "src": "https://nongcavn.github.io/samvilla/photos/p10.jpg",
+     "vi": "Phòng ngủ có ban công",
+     "en": "Bedroom with balcony"
+    },
+    {
+     "src": "https://nongcavn.github.io/samvilla/photos/p11.jpg",
+     "vi": "Phòng ngủ giường King",
+     "en": "King bedroom"
+    },
+    {
+     "src": "https://nongcavn.github.io/samvilla/photos/p12.jpg",
+     "vi": "Phòng tắm và phòng xông hơi",
+     "en": "Bathroom and sauna"
+    },
+    {
+     "src": "https://nongcavn.github.io/samvilla/photos/p13.jpg",
+     "vi": "Hồ bơi về đêm",
+     "en": "Pool at night"
+    },
+    {
+     "src": "https://nongcavn.github.io/samvilla/photos/p14.jpg",
+     "vi": "Tiệc nướng bên hồ bơi",
+     "en": "Poolside barbecue"
+    },
+    {
+     "src": "https://nongcavn.github.io/samvilla/photos/p15.jpg",
+     "vi": "Phòng ăn riêng",
+     "en": "Private dining room"
+    },
+    {
+     "src": "https://nongcavn.github.io/samvilla/photos/p16.jpg",
+     "vi": "Sân thượng buổi tối",
+     "en": "Terrace in the evening"
+    }
+   ],
+   "contact": {
+    "zalo": "0931537886",
+    "whatsapp": "+84931537886"
+   },
+   "policies": {
+    "vi": [
+     [
+      "Đặt phòng",
+      [
+       "Villa ưu tiên nhận đặt phòng từ 2 đêm trở lên.",
+       "Villa không giữ phòng đêm thứ Bảy nếu chưa nhận đủ thanh toán theo quy định."
+      ]
+     ],
+     [
+      "Thanh toán",
+      [
+       "Khi xác nhận đặt phòng, khách thanh toán 50% tổng tiền để giữ phòng.",
+       "50% còn lại thanh toán trước 14:00 ngày nhận phòng.",
+       "!Quá hạn mà chưa thanh toán đủ 100%, villa có quyền tự động hủy đặt phòng và không hoàn lại tiền đã đặt cọc."
+      ]
+     ],
+     [
+      "Hủy phòng",
+      [
+       "!Đặt phòng đã xác nhận không hoàn tiền, không hủy dưới mọi hình thức, gồm cả đổi ngày hoặc giảm số đêm."
+      ]
+     ],
+     [
+      "Cọc tài sản",
+      [
+       "Đặt cọc 2.000.000 ₫ khi nhận phòng.",
+       "Hoàn lại khi trả phòng nếu villa được bàn giao sạch sẽ, không hư hỏng hay mất mát tài sản và không vi phạm nội quy."
+      ]
+     ],
+     [
+      "Số lượng khách",
+      [
+       "Tiêu chuẩn 12 người lớn và 4 trẻ em dưới 8 tuổi.",
+       "Vượt tiêu chuẩn phụ thu 300.000 ₫/người, tính 1 lần cho cả kỳ nghỉ.",
+       "Villa chưa phục vụ được đoàn từ 20 đến 30 khách."
+      ]
+     ],
+     [
+      "Giờ nhận và trả phòng",
+      [
+       "Nhận phòng 14:00 (linh động nếu villa sẵn sàng), trả phòng 11:00.",
+       "Nhận phòng sớm: 05:00–09:00 phụ thu 50% giá phòng, 09:00–14:00 phụ thu 30%.",
+       "Trả phòng muộn: 12:00–15:00 phụ thu 30%, 15:00–18:00 phụ thu 50%, sau 18:00 phụ thu 100%."
+      ]
+     ],
+     [
+      "Nội quy chung",
+      [
+       "Giữ âm lượng vừa phải và yên tĩnh sau 22:00.",
+       "Không hút thuốc trong nhà, chỉ hút ở khu vực ngoài trời được cho phép.",
+       "Villa chưa phù hợp để đón thú cưng.",
+       "Xuất trình CCCD hoặc hộ chiếu khi nhận phòng theo quy định địa phương.",
+       "Giữ gìn vệ sinh chung và bảo quản tài sản, tiện ích."
+      ]
+     ]
+    ],
+    "en": [
+     [
+      "Booking",
+      [
+       "Stays of 2 nights or more are preferred.",
+       "Saturday nights are not held until payment is received in full as required."
+      ]
+     ],
+     [
+      "Payment",
+      [
+       "Pay 50% of the total when the booking is confirmed to hold it.",
+       "Pay the remaining 50% before 2 pm on the check-in day.",
+       "!If 100% is not paid by then, the villa may cancel the booking automatically and keep the deposit."
+      ]
+     ],
+     [
+      "Cancellation",
+      [
+       "!Confirmed bookings are non-refundable and cannot be cancelled in any form, including changing dates or reducing nights."
+      ]
+     ],
+     [
+      "Security deposit",
+      [
+       "2,000,000 ₫ paid at check-in.",
+       "Refunded at check-out if the villa is left clean, nothing is damaged or missing, and the house rules were followed."
+      ]
+     ],
+     [
+      "Guests",
+      [
+       "Standard 12 adults and 4 children under 8.",
+       "Each guest above the standard is charged 300,000 ₫ once for the whole stay.",
+       "The villa cannot host groups of 20 to 30 people."
+      ]
+     ],
+     [
+      "Check-in and check-out",
+      [
+       "Check-in 2 pm (earlier if the villa is ready), check-out 11 am.",
+       "Early check-in: 5–9 am +50% of the nightly rate, 9 am–2 pm +30%.",
+       "Late check-out: 12–3 pm +30%, 3–6 pm +50%, after 6 pm +100%."
+      ]
+     ],
+     [
+      "House rules",
+      [
+       "Keep noise down, and quiet after 10 pm.",
+       "No smoking indoors; smoke only in permitted outdoor areas.",
+       "No pets.",
+       "Show an ID card or passport at check-in, as local rules require.",
+       "Keep shared spaces clean and take care of the property."
+      ]
+     ]
+    ]
+   },
+   "standardAdults": 12,
+   "standardChildren": 4,
+   "childAgeLimit": 8,
+   "maxGuests": 19,
+   "extraGuestFee": 300000,
+   "depositRate": 0.5,
+   "checkInTime": "14:00",
+   "checkOutTime": "11:00"
+  }
+ },
+ "prices": {
+  "2027-02-06": 10000000,
+  "2027-02-07": 10000000,
+  "2027-02-08": 10000000
+ },
+ "channels": [
+  {
+   "id": "airbnb-939436201116303148",
+   "kind": "airbnb",
+   "label": "Airbnb Riverside"
+  },
+  {
+   "id": "agoda-44928810",
+   "kind": "agoda",
+   "label": "Agoda 44928810"
+  },
+  {
+   "id": "agoda-44926730",
+   "kind": "agoda",
+   "label": "Agoda 5BR 44926730"
+  }
+ ]
+}

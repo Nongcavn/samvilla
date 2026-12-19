@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đặt phòng</title>
+<meta name="description" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Trang đặt phòng trực tiếp dùng chung cho mọi villa VillaOS. Thiết kế từ trang Sam Villa (nongcavn.github.io/samvilla). -->
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ee,#0d1715);--card:light-dark(#fff,#15221f);--ink:light-dark(#18231f,#eef2ef);--mute:light-dark(#5d6b66,#9fb0aa);--line:light-dark(#e4ded2,#263632);--sea2x:0;--sea:#0f4c45;--sea2:light-dark(#d9ebe6,#1d3a35);--acc:#e8673f;--bad:light-dark(#b9b2a6,#4a5753)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header.top{position:relative;color:#fff;min-height:min(82vh,660px);display:flex;overflow:hidden;background:var(--sea)}
+header.top .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+header.top::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,28,25,.85),rgba(6,28,25,.45) 55%,rgba(6,28,25,.05)),linear-gradient(0deg,rgba(6,28,25,.65),transparent 45%)}
+.hw{position:relative;z-index:1;width:100%;display:flex;flex-direction:column}
+.hc{margin-top:auto;padding:40px 0 44px;max-width:640px}
+.lang{display:flex;justify-content:flex-end;gap:4px;padding-top:14px}
+.lang button{background:rgba(0,0,0,.25);border:1px solid #ffffff66;color:#fff;border-radius:99px;padding:6px 14px;min-height:36px;cursor:pointer}
+.lang button.on{background:#fff;color:var(--sea)}
+h1{font-size:clamp(38px,7vw,52px);line-height:1.05;margin:0 0 12px;letter-spacing:-.02em;text-shadow:0 2px 12px rgba(0,0,0,.3)}
+.lead{font-size:18px;margin:0 0 18px;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 20px}
+.facts li{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:6px 14px;font-size:14px}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.cta{background:var(--acc);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:12px;min-height:48px;display:inline-flex;align-items:center}
+.save{font-size:14px;opacity:.95}
+.gal{padding-top:28px}
+.galbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.galbar h2{margin:0}.galnav{display:flex;gap:8px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.strip figure{flex:none;width:min(78vw,420px);margin:0;scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;display:block;background:var(--sea2)}
+.strip figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.strip:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+main{padding:28px 0 60px}
+h2{font-size:28px;line-height:1.1;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.book{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.book{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.calbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.nb{background:var(--card);border:1px solid var(--line);border-radius:10px;min-width:44px;min-height:44px;cursor:pointer;font-size:20px}
+.nb:disabled{opacity:.35;cursor:default}
+.months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.mo h3{margin:0 0 8px;font-size:17px;text-transform:capitalize}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.wd{font-size:12px;color:var(--mute);text-align:center;padding:4px 0}
+.d{aspect-ratio:1/1.05;border:0;border-radius:10px;background:var(--sea2);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:0}
+.d b{font-size:15px;font-weight:600}.d small{font-size:10.5px;color:var(--mute)}
+.d.x{background:transparent;color:var(--bad);cursor:not-allowed}.d.x b{text-decoration:line-through}
+.d.x.co{cursor:pointer;color:var(--ink)}.d.x.co b{text-decoration:none}
+.d.past{background:transparent;color:var(--bad);cursor:default}
+.d.in{background:color-mix(in srgb,var(--acc) 25%,transparent);border-radius:4px}
+.d.s,.d.e{background:var(--acc);color:#fff}.d.s small,.d.e small{color:#fff}
+.d.today b{text-decoration:underline;text-underline-offset:3px}
+.d:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,.nb:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.sum div{background:var(--sea2);border-radius:12px;padding:10px 12px}
+.sum span{display:block;font-size:13px;color:var(--mute)}.sum b{font-size:17px}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;margin:4px 0 14px}
+.total b{font-size:26px;color:var(--acc)}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute);margin-bottom:10px}
+input,textarea{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px;width:100%;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:600;min-height:48px;cursor:pointer;width:100%;text-decoration:none;font-size:16px}
+.btn.g{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.z{background:#0068ff}
+.btn.wa{background:#1a8d4c}
+.warn{color:#c2412d;font-size:14px;min-height:1.2em;margin:0 0 8px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.brk{font-size:14px;color:var(--mute);margin:-6px 0 14px;display:grid;gap:2px}.brk b{color:var(--ink);font-weight:600}
+.pol{margin-top:36px}
+.polg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.polg article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.polg h3{margin:0 0 8px;font-size:17px;color:light-dark(#0f4c45,#7fc4b8)}
+.polg ul{margin:0;padding-inline-start:18px;display:grid;gap:6px;font-size:15px}
+.polg li.hl{color:#c2412d}
+.done{display:none}.done.on{display:block}
+.done pre{white-space:pre-wrap;background:var(--sea2);border-radius:12px;padding:12px;font:14px/1.5 "Be Vietnam Pro",system-ui,sans-serif;margin:10px 0}
+.stack{display:grid;gap:8px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:28px}
+.why div{border-top:3px solid var(--sea);padding-top:10px}
+.why b{display:block;font-size:17px;margin-bottom:2px}
+.why p{margin:0;color:var(--mute);font-size:15px}
+footer{background:var(--sea);color:#fff;padding:22px 0;font-size:14px}
+footer a{color:#fff}
+</style>
+.hidden{display:none!important}
+.ok{background:color-mix(in srgb,#1a8d4c 14%,transparent);border-radius:12px;padding:10px 12px;font-size:14px;margin:8px 0}
+</style>
+</head>
+<body>
+<header class="top">
+  <img class="bg" id="hero" alt="" fetchpriority="high">
+  <div class="wrap hw">
+    <div class="lang" role="group" aria-label="Language"><button id="l-vi" class="on">Tiếng Việt</button><button id="l-en">English</button></div>
+    <div class="hc">
+      <h1 id="vname"></h1>
+      <p class="lead" id="vlead"></p>
+      <ul class="facts" id="vfacts"></ul>
+      <div class="ctas"><a class="cta" href="#book" data-t="cta">Xem ngày trống và đặt</a><span class="save" data-t="save">Khách đặt trực tiếp được giá tốt hơn so với Airbnb và Agoda</span></div>
+    </div>
+  </div>
+</header>
+<section class="gal wrap" aria-labelledby="galh" id="galsec">
+  <div class="galbar"><h2 id="galh" data-t="galH">Bên trong villa</h2><div class="galnav"><button class="nb" id="gp" aria-label="‹">‹</button><button class="nb" id="gn" aria-label="›">›</button></div></div>
+  <div class="strip" id="strip" tabindex="0"></div>
+</section>
+<main class="wrap" id="book">
+  <h2 data-t="h2">Chọn ngày ở</h2>
+  <p class="sub" id="upd" data-t="loading">Đang tải lịch…</p>
+  <div class="book">
+    <div class="panel">
+      <div class="calbar"><button class="nb" id="prev" aria-label="‹">‹</button><span id="hint" data-t="hint1">Bấm ngày nhận phòng</span><button class="nb" id="next" aria-label="›">›</button></div>
+      <div class="months" id="months"></div>
+      <div class="legend"><span><i style="background:var(--sea2)"></i><span data-t="lgFree">Còn trống</span></span><span><i style="background:transparent;border:1px solid var(--bad)"></i><span data-t="lgBooked">Đã có khách</span></span><span><i style="background:var(--acc)"></i><span data-t="lgSel">Ngày bạn chọn</span></span></div>
+      <div class="note" id="turn"></div>
+    </div>
+    <div class="panel">
+      <form id="frm" novalidate>
+        <div class="sum"><div><span data-t="ci">Nhận phòng</span><b id="sci">—</b></div><div><span data-t="co">Trả phòng</span><b id="sco">—</b></div></div>
+        <div class="total"><span id="snights" data-t="pick">Chưa chọn ngày</span><b id="stotal"></b></div>
+        <div class="brk" id="sbrk"></div>
+        <label><span data-t="name">Họ và tên</span><input id="g-name" name="name" autocomplete="name" required></label>
+        <label><span data-t="phone">Số điện thoại hoặc Zalo</span><input id="g-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <div class="two"><label><span id="l-adults"></span><input id="g-adults" name="adults" type="number" min="1" value="2" inputmode="numeric" required></label><label><span id="l-kids"></span><input id="g-kids" name="kids" type="number" min="0" value="0" inputmode="numeric"></label></div>
+        <label><span data-t="msg">Ghi chú (giờ đến, trẻ em, yêu cầu thêm)</span><textarea id="g-note" name="note" rows="2"></textarea></label>
+        <input id="g-web" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+        <p class="warn" id="warn" role="alert"></p>
+        <button class="btn" id="send" data-t="send">Gửi yêu cầu đặt phòng</button>
+        <p class="note" id="pnote"></p>
+      </form>
+      <div class="done" id="done">
+        <h3 data-t="dh">Đã giữ ngày cho bạn</h3>
+        <p class="ok" id="holdmsg"></p>
+        <p class="note" style="margin-top:0" id="dp"></p>
+        <pre id="msgbox"></pre>
+        <div class="stack">
+          <div class="stack" id="chans"><a class="btn wa hidden" id="wa" target="_blank" rel="noopener"><span data-t="openW">Gửi qua WhatsApp</span></a><a class="btn z hidden" id="zalo" target="_blank" rel="noopener"><span data-t="openZ">Mở Zalo chủ nhà</span></a></div>
+          <button class="btn g" id="copy" type="button" data-t="copy">Sao chép lại tin nhắn</button>
+          <button class="btn g" id="again" type="button" data-t="again">Chọn ngày khác</button>
+        </div>
+        <p class="note" id="contactline"></p>
+      </div>
+    </div>
+  </div>
+  <section class="pol hidden" id="policy" aria-labelledby="polh">
+    <h2 id="polh" data-t="polH">Quy định và chính sách</h2>
+    <p class="sub" data-t="polSub">Vui lòng đọc trước khi gửi yêu cầu. Gửi yêu cầu nghĩa là bạn đồng ý với các quy định này.</p>
+    <div class="polg" id="polg"></div>
+  </section>
+  <div class="why">
+    <div><b data-t="w1">Không phí nền tảng</b><p data-t="w1p">Đặt thẳng nên không mất 15 đến 20% phí cho Airbnb hay Agoda.</p></div>
+    <div><b data-t="w2">Lịch luôn khớp</b><p data-t="w2p">Ngày trống lấy từ lịch chung của villa, tự đồng bộ với Airbnb, Agoda, Booking.com.</p></div>
+    <div><b data-t="w3">Chủ nhà xác nhận</b><p data-t="w3p">Ngày bạn chọn được giữ tạm trong lúc chủ nhà xác nhận.</p></div>
+  </div>
+</main>
+<footer><div class="wrap" id="foot"></div></footer>
+<script>
+const BOOT=/*__BOOT__*/null;
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const slug=(BOOT&&BOOT.slug)||decodeURIComponent(location.pathname.split('/').filter(Boolean).pop()||'');
+const T={
+ vi:{cta:'Xem ngày trống và đặt',save:'Khách đặt trực tiếp được giá tốt hơn so với Airbnb và Agoda',galH:'Bên trong villa',h2:'Chọn ngày ở',loading:'Đang tải lịch…',upd:'Lịch cập nhật lúc ',fail:'Không tải được lịch. Hãy liên hệ chủ nhà để kiểm tra ngày trống.',hint1:'Bấm ngày nhận phòng',hint2:'Bấm ngày trả phòng',hint3:'Bấm ngày khác để chọn lại',lgFree:'Còn trống',lgBooked:'Đã có khách',lgSel:'Ngày bạn chọn',ci:'Nhận phòng',co:'Trả phòng',pick:'Chưa chọn ngày',nights:n=>n+' đêm',name:'Họ và tên',phone:'Số điện thoại hoặc Zalo',adults:n=>n?'Người lớn (tiêu chuẩn '+n+')':'Người lớn',kids:(n,a)=>'Trẻ em'+(a?' dưới '+a+' tuổi':'')+(n!=null?' (tiêu chuẩn '+n+')':''),msg:'Ghi chú (giờ đến, trẻ em, yêu cầu thêm)',send:'Gửi yêu cầu đặt phòng',sending:'Đang gửi…',room:'Tiền phòng',xf:n=>'Phụ thu '+n+' khách thêm',dep:p=>'Đặt cọc '+p+'%',one:'Ở 1 đêm: chủ nhà có thể ưu tiên đặt từ 2 đêm.',pnote:p=>'Tạm tính gồm tiền phòng và phụ thu khách vượt tiêu chuẩn. Khi chủ nhà xác nhận, bạn đặt cọc '+p+'% để giữ phòng.',turn:(a,b)=>'Nhận phòng từ '+a+', trả phòng trước '+b+'. Ngày khách khác trả phòng vẫn chọn được làm ngày nhận phòng.',dh:'Đã giữ ngày cho bạn',hold:(c,t)=>'Mã yêu cầu '+c+'. Ngày được giữ đến '+t+' để chủ nhà xác nhận.',dp:'Tin nhắn đã được sao chép. Gửi cho chủ nhà qua Zalo hoặc WhatsApp để được xác nhận nhanh hơn.',dpNo:'Hãy sao chép tin nhắn dưới đây và gửi cho chủ nhà.',openW:'Gửi qua WhatsApp',openZ:'Mở Zalo chủ nhà',copy:'Sao chép lại tin nhắn',copied:'Đã sao chép',again:'Chọn ngày khác',polH:'Quy định và chính sách',polSub:'Vui lòng đọc trước khi gửi yêu cầu. Gửi yêu cầu nghĩa là bạn đồng ý với các quy định này.',w1:'Không phí nền tảng',w1p:'Đặt thẳng nên không mất 15 đến 20% phí cho Airbnb hay Agoda.',w2:'Lịch luôn khớp',w2p:'Ngày trống lấy từ lịch chung của villa, tự đồng bộ với Airbnb, Agoda, Booking.com.',w3:'Chủ nhà xác nhận',w3p:'Ngày bạn chọn được giữ tạm trong lúc chủ nhà xác nhận.',orcall:'Hoặc gọi / nhắn',ad:'người lớn',kd:'trẻ em',
+  eDates:'Hãy chọn ngày nhận và trả phòng.',eName:'Hãy nhập họ tên.',ePhone:'Hãy nhập số điện thoại hoặc Zalo.',eGuests:n=>'Cần ít nhất 1 người lớn'+(n?' và tổng không quá '+n+' khách.':'.'),eMin:n=>'Cần ở tối thiểu '+n+' đêm.',eClash:'Khoảng ngày này có đêm đã có khách, hãy chọn lại.',eNet:'Không gửi được, hãy thử lại hoặc nhắn trực tiếp cho chủ nhà.',
+  m:{hi:v=>'Chào '+v+', tôi vừa gửi yêu cầu đặt phòng:',code:'Mã yêu cầu',ci:'Nhận phòng',co:'Trả phòng',n:'Số đêm',g:'Số khách',name:'Tên',ph:'SĐT/Zalo',note:'Ghi chú',est:'Tạm tính',room:'Tiền phòng',xf:'Phụ thu khách thêm',dep:'Đặt cọc'},wd:['T2','T3','T4','T5','T6','T7','CN'],loc:'vi-VN'},
+ en:{cta:'See free dates and book',save:'Direct bookings get a better price than Airbnb and Agoda',galH:'Inside the villa',h2:'Choose your dates',loading:'Loading calendar…',upd:'Calendar updated ',fail:'Could not load the calendar. Please contact the host to check dates.',hint1:'Tap your check-in date',hint2:'Tap your check-out date',hint3:'Tap another date to start over',lgFree:'Available',lgBooked:'Booked',lgSel:'Your dates',ci:'Check-in',co:'Check-out',pick:'No dates yet',nights:n=>n+(n>1?' nights':' night'),name:'Full name',phone:'Phone or WhatsApp',adults:n=>n?'Adults (standard '+n+')':'Adults',kids:(n,a)=>'Children'+(a?' under '+a:'')+(n!=null?' (standard '+n+')':''),msg:'Note (arrival time, children, requests)',send:'Send booking request',sending:'Sending…',room:'Room',xf:n=>n+' extra guest'+(n>1?'s':''),dep:p=>p+'% deposit',one:'1-night stay: the host may prefer 2 nights or more.',pnote:p=>'The estimate covers the room and extra guests. Once the host confirms, pay a '+p+'% deposit to secure the booking.',turn:(a,b)=>'Check-in from '+a+', check-out by '+b+'. A day when other guests check out can be your check-in day.',dh:'Your dates are on hold',hold:(c,t)=>'Request code '+c+'. Your dates are held until '+t+' while the host confirms.',dp:'The message is copied. Send it to the host on WhatsApp or Zalo for a faster reply.',dpNo:'Please copy the message below and send it to the host.',openW:'Send on WhatsApp',openZ:'Open Zalo',copy:'Copy the message again',copied:'Copied',again:'Choose other dates',polH:'House rules and policies',polSub:'Please read these before sending a request. Sending a request means you accept them.',w1:'No platform fees',w1p:'Booking direct avoids the 15 to 20% Airbnb or Agoda fee.',w2:'Always in sync',w2p:'Free dates come from the villa\'s shared calendar, synced with Airbnb, Agoda and Booking.com.',w3:'Host confirms',w3p:'Your dates are held while the host confirms.',orcall:'Or call / message',ad:'adults',kd:'children',
+  eDates:'Please pick check-in and check-out dates.',eName:'Please enter your name.',ePhone:'Please enter a phone or WhatsApp number.',eGuests:n=>'At least 1 adult'+(n?' and no more than '+n+' guests in total.':'.'),eMin:n=>'Minimum stay is '+n+' nights.',eClash:'Some nights in this range are booked, please choose again.',eNet:'Could not send. Please try again or message the host directly.',
+  m:{hi:v=>'Hello '+v+', I just sent a booking request:',code:'Request code',ci:'Check-in',co:'Check-out',n:'Nights',g:'Guests',name:'Name',ph:'Phone',note:'Note',est:'Estimate',room:'Room',xf:'Extra guests',dep:'Deposit'},wd:['Mo','Tu','We','Th','Fr','Sa','Su'],loc:'en-GB'}
+};
+let L='vi',A=null,C={},booked=new Set(),start=null,end=null,view=null,minM=null,maxM=null,lastMsg='',today=ds(new Date());
+try{const s=localStorage.getItem('vo-lang');if(s==='en'||s==='vi')L=s;else if(!/^vi/i.test(navigator.language||''))L='en'}catch(e){}
+const t=k=>T[L][k];
+const tr=o=>o?(L==='en'&&o.en)||o.vi||'':'';
+const money=n=>new Intl.NumberFormat('vi-VN').format(Math.round(n))+' ₫';
+const short=n=>n>=1e6?(Math.round(n/1e5)/10).toString().replace('.',L==='vi'?',':'.')+(L==='vi'?'tr':'M'):n>=1e3?Math.round(n/1e3)+'k':'';
+const nightPrice=d=>{if(A.prices&&A.prices[d])return A.prices[d];const w=pd(d).getDay();return C.weekendPrice&&(w===5||w===6)?C.weekendPrice:A.basePrice};
+const fmt=s=>pd(s).toLocaleDateString(T[L].loc,{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'});
+const rangeFree=(a,b)=>{for(let d=a;d<b;d=addD(d,1))if(booked.has(d))return false;return true};
+const depP=()=>Math.round((C.depositRate??0.5)*100);
+const digits=s=>String(s||'').replace(/\D/g,'');
+const waNum=()=>{let d=digits(C.contact&&(C.contact.whatsapp||C.contact.phone));if(d.startsWith('0'))d='84'+d.slice(1);return d};
+
+function render(){
+  document.documentElement.lang=L;
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=T[L][e.dataset.t];if(typeof v==='string')e.textContent=v});
+  $('#l-vi').classList.toggle('on',L==='vi');$('#l-en').classList.toggle('on',L==='en');
+  if(!A){return}
+  if(C.brandColor)document.documentElement.style.setProperty('--sea',C.brandColor);
+  $('#vname').textContent=A.villa;document.title=(L==='vi'?'Đặt phòng ':'Book ')+A.villa;
+  $('#vlead').textContent=tr(C.lead);
+  const facts=(L==='en'&&C.facts&&C.facts.en)||(C.facts&&C.facts.vi)||[];
+  $('#vfacts').innerHTML=facts.map(f=>`<li>${esc(f)}</li>`).join('');
+  const photos=C.photos||[];const hero=C.heroPhoto||(photos[0]&&photos[0].src);
+  if(hero){$('#hero').src=hero;$('#hero').alt=A.villa}else $('#hero').classList.add('hidden');
+  $('#galsec').classList.toggle('hidden',!photos.length);
+  $('#strip').innerHTML=photos.map(p=>{const cap=esc(tr(p));return`<figure><img src="${esc(p.src)}" alt="${cap}" loading="lazy" width="1000" height="667"><figcaption>${cap}</figcaption></figure>`}).join('');
+  const pol=(L==='en'&&C.policies&&C.policies.en)||(C.policies&&C.policies.vi)||[];
+  $('#policy').classList.toggle('hidden',!pol.length);
+  $('#polg').innerHTML=pol.map(([h,items])=>`<article><h3>${esc(h)}</h3><ul>${items.map(x=>x[0]==='!'?`<li class="hl">${esc(x.slice(1))}</li>`:`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+  $('#l-adults').textContent=t('adults')(C.standardAdults);$('#l-kids').textContent=t('kids')(C.standardChildren,C.childAgeLimit);
+  if(C.maxGuests){$('#g-adults').max=C.maxGuests;$('#g-kids').max=C.maxGuests-1}
+  $('#turn').textContent=t('turn')(C.checkInTime||'14:00',C.checkOutTime||'11:00');
+  $('#pnote').textContent=t('pnote')(depP());
+  const ct=C.contact||{},bits=[];
+  if(ct.zalo)bits.push(`Zalo <a href="https://zalo.me/${esc(digits(ct.zalo))}" target="_blank" rel="noopener">${esc(ct.zalo)}</a>`);
+  if(waNum())bits.push(`WhatsApp <a href="https://wa.me/${waNum()}" target="_blank" rel="noopener">+${esc(waNum())}</a>`);
+  if(ct.phone&&ct.phone!==ct.zalo)bits.push(`<a href="tel:${esc(digits(ct.phone))}">${esc(ct.phone)}</a>`);
+  $('#foot').innerHTML=[esc(A.villa),esc(C.address||'')].filter(Boolean).join(' · ')+(bits.length?' · '+bits.join(' · '):'');
+  $('#contactline').innerHTML=bits.length?esc(t('orcall'))+' '+bits.join(' · '):'';
+  $('#upd').textContent=t('upd')+(u=>pad(u.getHours())+':'+pad(u.getMinutes())+', '+pad(u.getDate())+'/'+pad(u.getMonth()+1))(new Date(A.updated));
+  draw();
+}
+const guests=()=>{const a=parseInt($('#g-adults').value,10)||0,k=parseInt($('#g-kids').value||'0',10)||0;return{a,k,x:Math.max(0,a-(C.standardAdults??1e9))+Math.max(0,k-(C.standardChildren??1e9))}};
+const nightsN=()=>Math.round((pd(end)-pd(start))/864e5);
+function roomTotal(){let s=0;for(let d=start;d<end;d=addD(d,1))s+=nightPrice(d);return s}
+const extraFee=()=>guests().x*(C.extraGuestFee||0);
+function total(){return roomTotal()+extraFee()}
+function month(y,m){
+  const first=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),off=(first.getDay()+6)%7;
+  let h=`<div class="mo"><h3>${first.toLocaleDateString(T[L].loc,{month:'long',year:'numeric'})}</h3><div class="grid">${T[L].wd.map(w=>`<div class="wd">${w}</div>`).join('')}`;
+  h+='<div></div>'.repeat(off);
+  for(let i=1;i<=n;i++){
+    const d=ds(new Date(y,m,i));let c='d',dis=false,sm='';
+    if(d<today){c+=' past';dis=true}
+    else if(booked.has(d)){c+=' x';if(start&&!end&&d>start&&rangeFree(start,d))c+=' co';else dis=true}
+    else sm=short(nightPrice(d));
+    if(d===today)c+=' today';
+    if(d===start)c+=' s';if(d===end)c+=' e';
+    if(start&&end&&d>start&&d<end)c+=' in';
+    h+=`<button type="button" class="${c}" data-d="${d}"${dis?' disabled':''} aria-label="${fmt(d)}"><b>${i}</b><small>${sm}</small></button>`;
+  }
+  return h+'</div></div>';
+}
+function draw(){
+  if(!A)return;
+  const w=innerWidth>=640?2:1;
+  $('#months').innerHTML=[...Array(w)].map((_,k)=>{const d=new Date(view.getFullYear(),view.getMonth()+k,1);return month(d.getFullYear(),d.getMonth())}).join('');
+  $('#prev').disabled=view<=minM;$('#next').disabled=new Date(view.getFullYear(),view.getMonth()+w-1,1)>=maxM;
+  $('#hint').textContent=!start?t('hint1'):!end?t('hint2'):t('hint3');
+  $('#sci').textContent=start?fmt(start):'—';$('#sco').textContent=end?fmt(end):'—';
+  if(start&&end){const n=nightsN(),gx=guests().x;$('#snights').textContent=t('nights')(n);$('#stotal').textContent=money(total());
+    $('#sbrk').innerHTML=`<span>${t('room')}: ${money(roomTotal())}</span>`+(gx&&C.extraGuestFee?`<span>${t('xf')(gx)}: ${money(extraFee())}</span>`:'')+`<span><b>${t('dep')(depP())}: ${money(total()*depP()/100)}</b></span>`+(n<2&&(A.minNights||1)<2?`<span>${t('one')}</span>`:'')}
+  else{$('#snights').textContent=t('pick');$('#stotal').textContent='';$('#sbrk').innerHTML=''}
+}
+$('#months').addEventListener('click',e=>{
+  const b=e.target.closest('[data-d]');if(!b||b.disabled)return;const d=b.dataset.d;$('#warn').textContent='';
+  if(!start||end||d<=start){if(booked.has(d))return;start=d;end=null}
+  else if(rangeFree(start,d))end=d;
+  else if(!booked.has(d)){start=d;end=null}
+  draw();
+});
+$('#frm').addEventListener('input',e=>{if(/^g-(adults|kids)$/.test(e.target.id))draw()});
+$('#prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);draw()};
+$('#next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);draw()};
+addEventListener('resize',()=>{clearTimeout(draw.h);draw.h=setTimeout(draw,150)});
+$('#l-vi').onclick=()=>{L='vi';try{localStorage.setItem('vo-lang',L)}catch(e){}render()};
+$('#l-en').onclick=()=>{L='en';try{localStorage.setItem('vo-lang',L)}catch(e){}render()};
+const step=d=>{const st=$('#strip'),f=st.querySelector('figure');st.scrollBy({left:d*((f?f.offsetWidth:300)+12),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+$('#gp').onclick=()=>step(-1);$('#gn').onclick=()=>step(1);
+$('#strip').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+
+async function copyMsg(){try{return await Promise.race([navigator.clipboard.writeText(lastMsg).then(()=>true),new Promise(r=>setTimeout(()=>r(false),1200))])}catch(e){return false}}
+$('#frm').addEventListener('submit',async e=>{
+  e.preventDefault();const w=$('#warn');w.textContent='';
+  const name=$('#g-name').value.trim(),phone=$('#g-phone').value.trim(),ad=parseInt($('#g-adults').value,10),kd=parseInt($('#g-kids').value||'0',10),note=$('#g-note').value.trim().replace(/\s+/g,' ');
+  if(!start||!end){w.textContent=t('eDates');return}
+  if(nightsN()<(A.minNights||1)){w.textContent=t('eMin')(A.minNights);return}
+  if(!rangeFree(start,end)){w.textContent=t('eClash');return}
+  if(!name){w.textContent=t('eName');$('#g-name').focus();return}
+  if(!phone){w.textContent=t('ePhone');$('#g-phone').focus();return}
+  if(!(ad>=1&&kd>=0&&(!C.maxGuests||ad+kd<=C.maxGuests))){w.textContent=t('eGuests')(C.maxGuests);$('#g-adults').focus();return}
+  const btn=$('#send');btn.disabled=true;btn.textContent=t('sending');
+  let res,data;
+  try{res=await fetch('/api/public/v/'+encodeURIComponent(slug)+'/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({check_in:start,check_out:end,name,phone,adults:ad,children:kd,note,website:$('#g-web').value,lang:L})});data=await res.json().catch(()=>({}))}catch(x){res=null}
+  btn.disabled=false;btn.textContent=t('send');
+  if(!res||!res.ok){w.textContent=(data&&data.error)||t('eNet');if(res&&res.status===409)load();return}
+  const m=T[L].m,c=data.id,q=data.quote||{};
+  lastMsg=[m.hi(A.villa),`${m.code}: ${c}`,`${m.ci}: ${fmt(start)}`,`${m.co}: ${fmt(end)}`,`${m.n}: ${nightsN()}`,`${m.g}: ${ad} ${t('ad')}${kd?', '+kd+' '+t('kd'):''}`,`${m.name}: ${name}`,`${m.ph}: ${phone}`,note?`${m.note}: ${note}`:'',`${m.room}: ${money(q.room??roomTotal())}`,q.extraFee?`${m.xf}: ${money(q.extraFee)}`:'',`${m.est}: ${money(q.total??total())}`,`${m.dep} ${depP()}%: ${money(q.deposit??total()/2)}`].filter(Boolean).join('\n');
+  $('#msgbox').textContent=lastMsg;
+  const hu=new Date(data.holdUntil);$('#holdmsg').textContent=t('hold')(c,hu.toLocaleString(T[L].loc,{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}));
+  const ct=C.contact||{};
+  if(waNum()){$('#wa').href='https://wa.me/'+waNum()+'?text='+encodeURIComponent(lastMsg);$('#wa').classList.remove('hidden')}
+  if(ct.zalo){$('#zalo').href='https://zalo.me/'+digits(ct.zalo);$('#zalo').classList.remove('hidden')}
+  {const ch=$('#chans');if(L==='vi')ch.prepend($('#zalo'));else ch.prepend($('#wa'))}
+  $('#dp').textContent=(await copyMsg())?t('dp'):t('dpNo');
+  for(let d=start;d<end;d=addD(d,1))booked.add(d);
+  $('#frm').style.display='none';$('#done').classList.add('on');$('#done').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+$('#copy').onclick=async()=>{if(await copyMsg()){$('#copy').textContent=t('copied');setTimeout(()=>$('#copy').textContent=t('copy'),1800)}else{const r=document.createRange();r.selectNodeContents($('#msgbox'));const s=getSelection();s.removeAllRanges();s.addRange(r)}};
+$('#again').onclick=()=>{$('#done').classList.remove('on');$('#frm').style.display='';start=end=null;draw()};
+
+function use(a){
+  A=a;C=a.config||{};today=a.today||today;booked=new Set();
+  (a.booked||[]).forEach(([x,y])=>{if(/^\d{4}-\d\d-\d\d$/.test(x)&&/^\d{4}-\d\d-\d\d$/.test(y))for(let d=x;d<y;d=addD(d,1))booked.add(d)});
+  if(start&&!rangeFree(start,end||addD(start,1))){start=end=null}
+  const now=pd(today);minM=new Date(now.getFullYear(),now.getMonth(),1);maxM=new Date(now.getFullYear(),now.getMonth()+12,1);if(!view)view=minM;
+  render();
+}
+function load(){return fetch('/api/public/v/'+encodeURIComponent(slug),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(use).catch(()=>{if(!A)$('#upd').textContent=t('fail')})}
+render();
+if(BOOT)use(BOOT);else load();
+}
+</script>
+</body>
+</html>
