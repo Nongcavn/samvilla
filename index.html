@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đặt phòng Sam Villa Riverside</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f4ee,#0d1715);--card:light-dark(#fff,#15221f);--ink:light-dark(#18231f,#eef2ef);--mute:light-dark(#5d6b66,#9fb0aa);--line:light-dark(#e4ded2,#263632);--sea2x:0;--sea:#0f4c45;--sea2:light-dark(#d9ebe6,#1d3a35);--acc:#e8673f;--bad:light-dark(#b9b2a6,#4a5753)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,input,textarea{font:inherit;color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header.top{position:relative;color:#fff;min-height:min(82vh,660px);display:flex;overflow:hidden;background:var(--sea)}
+header.top .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+header.top::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,28,25,.85),rgba(6,28,25,.45) 55%,rgba(6,28,25,.05)),linear-gradient(0deg,rgba(6,28,25,.65),transparent 45%)}
+.hw{position:relative;z-index:1;width:100%;display:flex;flex-direction:column}
+.hc{margin-top:auto;padding:40px 0 44px;max-width:640px}
+.lang{display:flex;justify-content:flex-end;gap:4px;padding-top:14px}
+.lang button{background:rgba(0,0,0,.25);border:1px solid #ffffff66;color:#fff;border-radius:99px;padding:6px 14px;min-height:36px;cursor:pointer}
+.lang button.on{background:#fff;color:var(--sea)}
+h1{font-size:clamp(38px,7vw,52px);line-height:1.05;margin:0 0 12px;letter-spacing:-.02em;text-shadow:0 2px 12px rgba(0,0,0,.3)}
+.lead{font-size:18px;margin:0 0 18px;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 20px}
+.facts li{background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:6px 14px;font-size:14px}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.cta{background:var(--acc);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:12px;min-height:48px;display:inline-flex;align-items:center}
+.save{font-size:14px;opacity:.95}
+.gal{padding-top:28px}
+.galbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.galbar h2{margin:0}.galnav{display:flex;gap:8px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.strip figure{flex:none;width:min(78vw,420px);margin:0;scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;display:block;background:var(--sea2)}
+.strip figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+.strip:focus-visible{outline:3px solid var(--acc);outline-offset:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+main{padding:28px 0 60px}
+h2{font-size:28px;line-height:1.1;margin:0 0 6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.book{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.book{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.calbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.nb{background:var(--card);border:1px solid var(--line);border-radius:10px;min-width:44px;min-height:44px;cursor:pointer;font-size:20px}
+.nb:disabled{opacity:.35;cursor:default}
+.months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px}
+.mo h3{margin:0 0 8px;font-size:17px;text-transform:capitalize}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.wd{font-size:12px;color:var(--mute);text-align:center;padding:4px 0}
+.d{aspect-ratio:1/1.05;border:0;border-radius:10px;background:var(--sea2);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:0}
+.d b{font-size:15px;font-weight:600}.d small{font-size:10.5px;color:var(--mute)}
+.d.x{background:transparent;color:var(--bad);cursor:not-allowed}.d.x b{text-decoration:line-through}
+.d.x.co{cursor:pointer;color:var(--ink)}.d.x.co b{text-decoration:none}
+.d.past{background:transparent;color:var(--bad);cursor:default}
+.d.in{background:color-mix(in srgb,var(--acc) 25%,transparent);border-radius:4px}
+.d.s,.d.e{background:var(--acc);color:#fff}.d.s small,.d.e small{color:#fff}
+.d.today b{text-decoration:underline;text-underline-offset:3px}
+.d:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,.nb:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:5px;vertical-align:-1px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.sum div{background:var(--sea2);border-radius:12px;padding:10px 12px}
+.sum span{display:block;font-size:13px;color:var(--mute)}.sum b{font-size:17px}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:12px;margin:4px 0 14px}
+.total b{font-size:26px;color:var(--acc)}
+label{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute);margin-bottom:10px}
+input,textarea{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px;width:100%;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--acc);color:#fff;border:0;border-radius:12px;padding:12px 18px;font-weight:600;min-height:48px;cursor:pointer;width:100%;text-decoration:none;font-size:16px}
+.btn.g{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.z{background:#0068ff}
+.btn.wa{background:#1a8d4c}
+.warn{color:#c2412d;font-size:14px;min-height:1.2em;margin:0 0 8px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.brk{font-size:14px;color:var(--mute);margin:-6px 0 14px;display:grid;gap:2px}.brk b{color:var(--ink);font-weight:600}
+.pol{margin-top:36px}
+.polg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.polg article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.polg h3{margin:0 0 8px;font-size:17px;color:light-dark(#0f4c45,#7fc4b8)}
+.polg ul{margin:0;padding-inline-start:18px;display:grid;gap:6px;font-size:15px}
+.polg li.hl{color:#c2412d}
+.done{display:none}.done.on{display:block}
+.done pre{white-space:pre-wrap;background:var(--sea2);border-radius:12px;padding:12px;font:14px/1.5 "Be Vietnam Pro",system-ui,sans-serif;margin:10px 0}
+.stack{display:grid;gap:8px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:28px}
+.why div{border-top:3px solid var(--sea);padding-top:10px}
+.why b{display:block;font-size:17px;margin-bottom:2px}
+.why p{margin:0;color:var(--mute);font-size:15px}
+footer{background:var(--sea);color:#fff;padding:22px 0;font-size:14px}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+<header class="top">
+  <img class="bg" src="photos/p02.jpg" alt="Hồ bơi riêng và sân vườn của Sam Villa Riverside" fetchpriority="high">
+  <div class="wrap hw">
+    <div class="lang" role="group" aria-label="Language"><button id="l-vi" class="on">Tiếng Việt</button><button id="l-en">English</button></div>
+    <div class="hc">
+      <h1>Sam Villa Riverside</h1>
+      <p class="lead" data-t="lead">Villa nguyên căn 5 phòng ngủ có hồ bơi riêng, cách biển Mỹ Khê vài phút. Đặt thẳng với chủ nhà, không qua nền tảng.</p>
+      <ul class="facts">
+        <li data-t="f1">5 phòng ngủ</li><li data-t="f5">6 giường cỡ King</li><li data-t="f3">12 người lớn + 4 trẻ em</li><li data-t="f2">Hồ bơi riêng</li><li data-t="f4">Ngũ Hành Sơn, Đà Nẵng</li>
+      </ul>
+      <div class="ctas"><a class="cta" href="#book" data-t="cta">Xem ngày trống và đặt</a><span class="save" data-t="save">Khách đặt trực tiếp được giá tốt hơn so với Airbnb và Agoda</span></div>
+    </div>
+  </div>
+</header>
+<section class="gal wrap" aria-labelledby="galh">
+  <div class="galbar"><h2 id="galh" data-t="galH">Bên trong villa</h2><div class="galnav"><button class="nb" id="gp" aria-label="Ảnh trước">‹</button><button class="nb" id="gn" aria-label="Ảnh sau">›</button></div></div>
+  <div class="strip" id="strip" tabindex="0"></div>
+</section>
+<main class="wrap" id="book">
+  <h2 data-t="h2">Chọn ngày ở</h2>
+  <p class="sub" id="upd" data-t="loading">Đang tải lịch…</p>
+  <div class="book">
+    <div class="panel">
+      <div class="calbar"><button class="nb" id="prev" aria-label="Tháng trước">‹</button><span id="hint" data-t="hint1">Bấm ngày nhận phòng</span><button class="nb" id="next" aria-label="Tháng sau">›</button></div>
+      <div class="months" id="months"></div>
+      <div class="legend"><span><i style="background:var(--sea2)"></i><span data-t="lgFree">Còn trống</span></span><span><i style="background:transparent;border:1px solid var(--bad)"></i><span data-t="lgBooked">Đã có khách</span></span><span><i style="background:var(--acc)"></i><span data-t="lgSel">Ngày bạn chọn</span></span></div>
+      <div class="note" data-t="turn">Nhận phòng từ 14:00, trả phòng trước 11:00. Ngày khách khác trả phòng vẫn chọn được làm ngày nhận phòng.</div>
+    </div>
+    <div class="panel">
+      <form id="frm" novalidate>
+        <div class="sum"><div><span data-t="ci">Nhận phòng</span><b id="sci">—</b></div><div><span data-t="co">Trả phòng</span><b id="sco">—</b></div></div>
+        <div class="total"><span id="snights" data-t="pick">Chưa chọn ngày</span><b id="stotal"></b></div>
+        <div class="brk" id="sbrk"></div>
+        <label><span data-t="name">Họ và tên</span><input id="g-name" name="name" autocomplete="name" required></label>
+        <label><span data-t="phone">Số điện thoại hoặc Zalo</span><input id="g-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+        <div class="two"><label><span data-t="adults">Người lớn (tiêu chuẩn 12)</span><input id="g-adults" name="adults" type="number" min="1" max="19" value="10" inputmode="numeric" required></label><label><span data-t="kids">Trẻ em dưới 8 tuổi (tiêu chuẩn 4)</span><input id="g-kids" name="kids" type="number" min="0" max="7" value="0" inputmode="numeric"></label></div>
+        <label><span data-t="msg">Ghi chú (giờ đến, trẻ em, yêu cầu thêm)</span><textarea id="g-note" name="note" rows="2"></textarea></label>
+        <p class="warn" id="warn" role="alert"></p>
+        <button class="btn" id="send" data-t="send">Gửi yêu cầu đặt phòng</button>
+        <p class="note" data-t="price">Tạm tính gồm tiền phòng và phụ thu khách vượt tiêu chuẩn. Khi chủ nhà xác nhận, bạn đặt cọc 50% để giữ phòng.</p>
+      </form>
+      <div class="done" id="done">
+        <h3 data-t="dh">Còn một bước: gửi tin nhắn này cho chủ nhà</h3>
+        <p class="note" style="margin-top:0" data-t="dp">Tin nhắn đã được sao chép. Mở Zalo, dán vào cuộc trò chuyện với Sam Villa và gửi. Chủ nhà sẽ trả lời để xác nhận.</p>
+        <pre id="msgbox"></pre>
+        <div class="stack">
+          <div class="stack" id="chans"><a class="btn wa" id="wa" href="https://wa.me/84931537886" target="_blank" rel="noopener"><span data-t="openW">Gửi qua WhatsApp</span></a><a class="btn z" id="zalo" href="https://zalo.me/0931537886" target="_blank" rel="noopener"><span data-t="openZ">Mở Zalo Sam Villa</span></a></div>
+          <button class="btn g" id="copy" type="button" data-t="copy">Sao chép lại tin nhắn</button>
+          <button class="btn g" id="again" type="button" data-t="again">Chọn ngày khác</button>
+        </div>
+        <p class="note"><span data-t="orcall">Hoặc gọi / nhắn số</span> <b id="ph">0931 537 886</b> · WhatsApp <b>+84 931 537 886</b></p>
+      </div>
+    </div>
+  </div>
+  <section class="pol" id="policy" aria-labelledby="polh">
+    <h2 id="polh" data-t="polH">Quy định và chính sách</h2>
+    <p class="sub" data-t="polSub">Vui lòng đọc trước khi gửi yêu cầu. Gửi yêu cầu nghĩa là bạn đồng ý với các quy định này.</p>
+    <div class="polg" id="polg"></div>
+  </section>
+  <div class="why">
+    <div><b data-t="w1">Không phí nền tảng</b><p data-t="w1p">Đặt thẳng nên không mất 15 đến 20% phí cho Airbnb hay Agoda.</p></div>
+    <div><b data-t="w2">Lịch luôn khớp</b><p data-t="w2p">Ngày trống lấy từ lịch chung của villa, cập nhật mỗi sáng.</p></div>
+    <div><b data-t="w3">Chủ nhà xác nhận</b><p data-t="w3p">Yêu cầu chỉ được giữ chỗ khi chủ nhà trả lời xác nhận qua Zalo.</p></div>
+  </div>
+</main>
+<footer><div class="wrap">Sam Villa Riverside · 24 Nước Mặn 2, Ngũ Hành Sơn, Đà Nẵng · Zalo <a href="https://zalo.me/0931537886" target="_blank" rel="noopener">0931 537 886</a> · WhatsApp <a href="https://wa.me/84931537886" target="_blank" rel="noopener">+84 931 537 886</a></div></footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const pad=n=>String(n).padStart(2,'0');
+const ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ds(d)};
+const T={
+ vi:{lead:'Villa nguyên căn 5 phòng ngủ có hồ bơi riêng, cách biển Mỹ Khê vài phút. Đặt thẳng với chủ nhà, không qua nền tảng.',f1:'5 phòng ngủ',f2:'Hồ bơi riêng',f3:'12 người lớn + 4 trẻ em',f5:'6 giường cỡ King',cta:'Xem ngày trống và đặt',galH:'Bên trong villa',adults:'Người lớn (tiêu chuẩn 12)',kids:'Trẻ em dưới 8 tuổi (tiêu chuẩn 4)',polH:'Quy định và chính sách',polSub:'Vui lòng đọc trước khi gửi yêu cầu. Gửi yêu cầu nghĩa là bạn đồng ý với các quy định này.',room:'Tiền phòng',xf:n=>'Phụ thu '+n+' khách vượt tiêu chuẩn (300.000 ₫/người, tính 1 lần)',dep:'Đặt cọc 50% khi xác nhận',one:'Villa ưu tiên đặt từ 2 đêm, đặt 1 đêm chủ nhà sẽ xác nhận riêng.',ad:'người lớn',kd:'trẻ em',f4:'Ngũ Hành Sơn, Đà Nẵng',save:'Khách đặt trực tiếp được giá tốt hơn so với Airbnb và Agoda',h2:'Chọn ngày ở',loading:'Đang tải lịch…',upd:'Lịch cập nhật lúc ',fail:'Chưa tải được lịch. Bạn vẫn có thể nhắn Zalo hoặc WhatsApp 0931 537 886 để hỏi ngày trống.',hint1:'Bấm ngày nhận phòng',hint2:'Bấm ngày trả phòng',hint3:'Đã chọn xong, điền thông tin bên cạnh',lgFree:'Còn trống',lgBooked:'Đã có khách',lgSel:'Ngày bạn chọn',turn:'Nhận phòng từ 14:00, trả phòng trước 11:00. Ngày khách khác trả phòng vẫn chọn được làm ngày nhận phòng.',ci:'Nhận phòng',co:'Trả phòng',pick:'Chưa chọn ngày',nights:n=>n+' đêm, tạm tính',name:'Họ và tên',phone:'Số điện thoại hoặc Zalo',guests:'Số khách',msg:'Ghi chú (giờ đến, trẻ em, yêu cầu thêm)',send:'Gửi yêu cầu đặt phòng',price:'Tạm tính gồm tiền phòng và phụ thu khách vượt tiêu chuẩn. Khi chủ nhà xác nhận, bạn đặt cọc 50% để giữ phòng.',dh:'Còn một bước: gửi tin nhắn này cho chủ nhà',dp:'Tin nhắn đã được sao chép. Bấm WhatsApp để gửi ngay (tin nhắn điền sẵn), hoặc mở Zalo rồi dán vào cuộc trò chuyện với Sam Villa. Chủ nhà sẽ trả lời để xác nhận.',dpNo:'Bấm WhatsApp để gửi ngay (tin nhắn điền sẵn), hoặc sao chép tin nhắn dưới đây rồi dán vào Zalo với Sam Villa.',openZ:'Mở Zalo Sam Villa',openW:'Gửi qua WhatsApp',copy:'Sao chép lại tin nhắn',copied:'Đã sao chép',again:'Chọn ngày khác',orcall:'Hoặc gọi / nhắn số',w1:'Không phí nền tảng',w1p:'Đặt thẳng nên không mất 15 đến 20% phí cho Airbnb hay Agoda.',w2:'Lịch luôn khớp',w2p:'Ngày trống lấy từ lịch chung của villa, cập nhật mỗi sáng.',w3:'Chủ nhà xác nhận',w3p:'Yêu cầu chỉ được giữ chỗ khi chủ nhà trả lời xác nhận qua Zalo hoặc WhatsApp.',
+  eDates:'Hãy chọn ngày nhận và trả phòng.',eName:'Hãy nhập họ tên.',ePhone:'Hãy nhập số điện thoại hoặc Zalo.',eGuests:'Cần ít nhất 1 người lớn và tổng không quá 19 khách. Villa chưa phục vụ đoàn từ 20 khách.',eMin:n=>'Cần ở tối thiểu '+n+' đêm.',eClash:'Khoảng ngày này có đêm đã có khách, hãy chọn lại.',
+  m:{hi:'Chào Sam Villa, tôi muốn đặt phòng trực tiếp:',code:'Mã yêu cầu',ci:'Nhận phòng',co:'Trả phòng',n:'Số đêm',g:'Số khách',name:'Tên',ph:'SĐT/Zalo',note:'Ghi chú',est:'Tạm tính',room:'Tiền phòng',xf:'Phụ thu khách thêm',dep:'Đặt cọc 50%'},wd:['T2','T3','T4','T5','T6','T7','CN'],loc:'vi-VN'},
+ en:{lead:'A private 5-bedroom villa with its own pool, minutes from My Khe Beach. Book directly with the owner, no platform in between.',f1:'5 bedrooms',f2:'Private pool',f3:'12 adults + 4 children',f5:'6 king-size beds',cta:'See free dates and book',galH:'Inside the villa',adults:'Adults (standard 12)',kids:'Children under 8 (standard 4)',polH:'House rules and policies',polSub:'Please read these before you send a request. Sending a request means you accept them.',room:'Room',xf:n=>'Extra charge for '+n+' guest'+(n>1?'s':'')+' above standard (300,000 ₫ per person, once per stay)',dep:'50% deposit when confirmed',one:'The villa prefers stays of 2 nights or more; the owner will confirm 1-night stays case by case.',ad:'adults',kd:'children',f4:'Ngu Hanh Son, Da Nang',save:'Direct guests get a better price than on Airbnb or Agoda',h2:'Choose your dates',loading:'Loading calendar…',upd:'Calendar updated ',fail:'Could not load the calendar. You can still message WhatsApp +84 931 537 886 to ask for dates.',hint1:'Tap your check-in date',hint2:'Tap your check-out date',hint3:'Dates set, fill in your details',lgFree:'Available',lgBooked:'Booked',lgSel:'Your dates',turn:'Check-in from 2 pm, check-out by 11 am. A day when other guests check out can still be your check-in day.',ci:'Check-in',co:'Check-out',pick:'No dates yet',nights:n=>n+(n>1?' nights':' night')+', estimate',name:'Full name',phone:'Phone or Zalo',guests:'Guests',msg:'Notes (arrival time, children, requests)',send:'Send booking request',price:'Estimate includes the room and any extra-guest charge. Once the owner confirms, a 50% deposit holds your booking.',dh:'One more step: send this message to the owner',dp:'The message is copied. Tap WhatsApp to send it now (it is filled in for you), or open Zalo and paste it into the chat with Sam Villa. The owner will reply to confirm.',dpNo:'Tap WhatsApp to send it now (it is filled in for you), or copy the message below and paste it into Zalo with Sam Villa.',openZ:'Open Sam Villa on Zalo',openW:'Send on WhatsApp',copy:'Copy message again',copied:'Copied',again:'Pick other dates',orcall:'Or call / message',w1:'No platform fees',w1p:'Booking direct avoids the 15 to 20% fee charged by Airbnb or Agoda.',w2:'Always in sync',w2p:'Free dates come from the villa’s shared calendar, updated every morning.',w3:'Owner confirms',w3p:'Your dates are held once the owner replies on WhatsApp or Zalo to confirm.',
+  eDates:'Please pick check-in and check-out dates.',eName:'Please enter your name.',ePhone:'Please enter a phone or Zalo number.',eGuests:'At least 1 adult and no more than 19 guests in total. The villa cannot host groups of 20 or more.',eMin:n=>'Minimum stay is '+n+' nights.',eClash:'Some nights in this range are booked, please choose again.',
+  m:{hi:'Hello Sam Villa, I would like to book directly:',code:'Request code',ci:'Check-in',co:'Check-out',n:'Nights',g:'Guests',name:'Name',ph:'Phone/Zalo',note:'Note',est:'Estimate',room:'Room',xf:'Extra guests',dep:'50% deposit'},wd:['Mo','Tu','We','Th','Fr','Sa','Su'],loc:'en-GB'}
+};
+let L='vi',A=null,booked=new Set(),start=null,end=null,view=null,minM=null,maxM=null,lastMsg='';
+try{if(localStorage.getItem('sv-lang')==='en')L='en'}catch(e){}
+const t=k=>T[L][k];
+const money=n=>new Intl.NumberFormat('vi-VN').format(Math.round(n))+' ₫';
+const short=n=>n>=1e6?(Math.round(n/1e5)/10).toString().replace('.',L==='vi'?',':'.')+(L==='vi'?'tr':'M'):'';
+const nightPrice=d=>(A.prices&&A.prices[d])||A.basePrice;
+const fmt=s=>pd(s).toLocaleDateString(T[L].loc,{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'});
+const today=ds(new Date());
+const rangeFree=(a,b)=>{for(let d=a;d<b;d=addD(d,1))if(booked.has(d))return false;return true};
+
+function applyLang(){
+  document.documentElement.lang=L;
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=T[L][e.dataset.t];if(typeof v==='string')e.textContent=v});
+  $('#l-vi').classList.toggle('on',L==='vi');$('#l-en').classList.toggle('on',L==='en');
+  gal();pol();
+  if(A)$('#upd').textContent=t('upd')+(u=>pad(u.getHours())+':'+pad(u.getMinutes())+', '+pad(u.getDate())+'/'+pad(u.getMonth()+1))(new Date(A.updated));
+  draw();
+}
+const PH=[['p01','Cổng vào Sam Villa','Villa entrance'],['p03','Hồ bơi và sân gỗ','Pool deck'],['p04','Phòng khách','Living room'],['p05','Phòng sinh hoạt có đàn piano','Lounge with piano'],['p06','Bếp mở nhìn ra hồ bơi','Open kitchen by the pool'],['p07','Bàn ăn cho cả đoàn','Dining for the whole group'],['p08','Phòng ngủ giường King','King bedroom'],['p09','Phòng ngủ giường King','King bedroom'],['p10','Phòng ngủ có ban công','Bedroom with balcony'],['p11','Phòng ngủ giường King','King bedroom'],['p12','Phòng tắm và phòng xông hơi','Bathroom and sauna'],['p13','Hồ bơi về đêm','Pool at night'],['p14','Tiệc nướng bên hồ bơi','Poolside barbecue'],['p15','Phòng ăn riêng','Private dining room'],['p16','Sân thượng buổi tối','Terrace in the evening']];
+function gal(){$('#strip').innerHTML=PH.map(([f,v,e])=>`<figure><img src="photos/${f}.jpg" alt="${L==='vi'?v:e}" loading="lazy" width="1000" height="667"><figcaption>${L==='vi'?v:e}</figcaption></figure>`).join('')}
+const step=d=>{const st=$('#strip'),f=st.querySelector('figure');st.scrollBy({left:d*((f?f.offsetWidth:300)+12),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+$('#gp').onclick=()=>step(-1);$('#gn').onclick=()=>step(1);
+$('#strip').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}if(e.key==='ArrowRight'){e.preventDefault();step(1)}});
+const POL={vi:[
+ ['Đặt phòng',['Villa ưu tiên nhận đặt phòng từ 2 đêm trở lên.','Villa không giữ phòng đêm thứ Bảy nếu chưa nhận đủ thanh toán theo quy định.']],
+ ['Thanh toán',['Khi xác nhận đặt phòng, khách thanh toán 50% tổng tiền để giữ phòng.','50% còn lại thanh toán trước 14:00 ngày nhận phòng.','!Quá hạn mà chưa thanh toán đủ 100%, villa có quyền tự động hủy đặt phòng và không hoàn lại tiền đã đặt cọc.']],
+ ['Hủy phòng',['!Đặt phòng đã xác nhận không hoàn tiền, không hủy dưới mọi hình thức, gồm cả đổi ngày hoặc giảm số đêm.']],
+ ['Cọc tài sản',['Đặt cọc 2.000.000 ₫ khi nhận phòng.','Hoàn lại khi trả phòng nếu villa được bàn giao sạch sẽ, không hư hỏng hay mất mát tài sản và không vi phạm nội quy.']],
+ ['Số lượng khách',['Tiêu chuẩn 12 người lớn và 4 trẻ em dưới 8 tuổi.','Vượt tiêu chuẩn phụ thu 300.000 ₫/người, tính 1 lần cho cả kỳ nghỉ.','Villa chưa phục vụ được đoàn từ 20 đến 30 khách.']],
+ ['Giờ nhận và trả phòng',['Nhận phòng 14:00 (linh động nếu villa sẵn sàng), trả phòng 11:00.','Nhận phòng sớm: 05:00–09:00 phụ thu 50% giá phòng, 09:00–14:00 phụ thu 30%.','Trả phòng muộn: 12:00–15:00 phụ thu 30%, 15:00–18:00 phụ thu 50%, sau 18:00 phụ thu 100%.']],
+ ['Nội quy chung',['Giữ âm lượng vừa phải và yên tĩnh sau 22:00.','Không hút thuốc trong nhà, chỉ hút ở khu vực ngoài trời được cho phép.','Villa chưa phù hợp để đón thú cưng.','Xuất trình CCCD hoặc hộ chiếu khi nhận phòng theo quy định địa phương.','Giữ gìn vệ sinh chung và bảo quản tài sản, tiện ích.']]],
+en:[
+ ['Booking',['Stays of 2 nights or more are preferred.','Saturday nights are not held until payment is received in full as required.']],
+ ['Payment',['Pay 50% of the total when the booking is confirmed to hold it.','Pay the remaining 50% before 2 pm on the check-in day.','!If 100% is not paid by then, the villa may cancel the booking automatically and keep the deposit.']],
+ ['Cancellation',['!Confirmed bookings are non-refundable and cannot be cancelled in any form, including changing dates or reducing nights.']],
+ ['Security deposit',['2,000,000 ₫ paid at check-in.','Refunded at check-out if the villa is left clean, nothing is damaged or missing, and the house rules were followed.']],
+ ['Guests',['Standard 12 adults and 4 children under 8.','Each guest above the standard is charged 300,000 ₫ once for the whole stay.','The villa cannot host groups of 20 to 30 people.']],
+ ['Check-in and check-out',['Check-in 2 pm (earlier if the villa is ready), check-out 11 am.','Early check-in: 5–9 am +50% of the nightly rate, 9 am–2 pm +30%.','Late check-out: 12–3 pm +30%, 3–6 pm +50%, after 6 pm +100%.']],
+ ['House rules',['Keep noise down, and quiet after 10 pm.','No smoking indoors; smoke only in permitted outdoor areas.','No pets.','Show an ID card or passport at check-in, as local rules require.','Keep shared spaces clean and take care of the property.']]]};
+function pol(){$('#polg').innerHTML=POL[L].map(([h,items])=>`<article><h3>${h}</h3><ul>${items.map(x=>x[0]==='!'?`<li class="hl">${x.slice(1)}</li>`:`<li>${x}</li>`).join('')}</ul></article>`).join('')}
+const guests=()=>{const a=parseInt($('#g-adults').value,10)||0,k=parseInt($('#g-kids').value||'0',10)||0;return{a,k,x:Math.max(0,a-12)+Math.max(0,k-4)}};
+const nightsN=()=>Math.round((pd(end)-pd(start))/864e5);
+function roomTotal(){let s=0;for(let d=start;d<end;d=addD(d,1))s+=nightPrice(d);return s}
+const extraFee=()=>guests().x*300000;
+function month(y,m){
+  const first=new Date(y,m,1),n=new Date(y,m+1,0).getDate(),off=(first.getDay()+6)%7;
+  let h=`<div class="mo"><h3>${first.toLocaleDateString(T[L].loc,{month:'long',year:'numeric'})}</h3><div class="grid">${T[L].wd.map(w=>`<div class="wd">${w}</div>`).join('')}`;
+  h+='<div></div>'.repeat(off);
+  for(let i=1;i<=n;i++){
+    const d=ds(new Date(y,m,i));let c='d',dis=false,lab=String(i),sm='';
+    if(d<today){c+=' past';dis=true}
+    else if(booked.has(d)){c+=' x';if(start&&!end&&d>start&&rangeFree(start,d))c+=' co';else dis=true}
+    else sm=short(nightPrice(d));
+    if(d===today)c+=' today';
+    if(d===start)c+=' s';if(d===end)c+=' e';
+    if(start&&end&&d>start&&d<end)c+=' in';
+    h+=`<button type="button" class="${c}" data-d="${d}"${dis?' disabled':''} aria-label="${fmt(d)}"><b>${lab}</b><small>${sm}</small></button>`;
+  }
+  return h+'</div></div>';
+}
+function draw(){
+  if(!A){return}
+  const w=innerWidth>=640?2:1;
+  $('#months').innerHTML=[...Array(w)].map((_,k)=>{const d=new Date(view.getFullYear(),view.getMonth()+k,1);return month(d.getFullYear(),d.getMonth())}).join('');
+  $('#prev').disabled=view<=minM;$('#next').disabled=new Date(view.getFullYear(),view.getMonth()+w-1,1)>=maxM;
+  $('#hint').textContent=!start?t('hint1'):!end?t('hint2'):t('hint3');
+  $('#sci').textContent=start?fmt(start):'—';$('#sco').textContent=end?fmt(end):'—';
+  if(start&&end){const n=nightsN(),gx=guests().x;$('#snights').textContent=t('nights')(n);$('#stotal').textContent=money(total());
+    $('#sbrk').innerHTML=`<span>${t('room')}: ${money(roomTotal())}</span>`+(gx?`<span>${t('xf')(gx)}: ${money(extraFee())}</span>`:'')+`<span><b>${t('dep')}: ${money(total()/2)}</b></span>`+(n<2?`<span>${t('one')}</span>`:'')}
+  else{$('#snights').textContent=t('pick');$('#stotal').textContent='';$('#sbrk').innerHTML=''}
+}
+function total(){return roomTotal()+extraFee()}
+$('#months').addEventListener('click',e=>{
+  const b=e.target.closest('[data-d]');if(!b||b.disabled)return;const d=b.dataset.d;$('#warn').textContent='';
+  if(!start||end||d<=start){if(booked.has(d))return;start=d;end=null}
+  else if(rangeFree(start,d))end=d;
+  else if(!booked.has(d)){start=d;end=null}
+  draw();
+});
+$('#frm').addEventListener('input',e=>{if(/^g-(adults|kids)$/.test(e.target.id))draw()});
+$('#prev').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()-1,1);draw()};
+$('#next').onclick=()=>{view=new Date(view.getFullYear(),view.getMonth()+1,1);draw()};
+addEventListener('resize',()=>{clearTimeout(draw.h);draw.h=setTimeout(draw,150)});
+$('#l-vi').onclick=()=>{L='vi';try{localStorage.setItem('sv-lang',L)}catch(e){}applyLang()};
+$('#l-en').onclick=()=>{L='en';try{localStorage.setItem('sv-lang',L)}catch(e){}applyLang()};
+
+const code=()=>{const c='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<4;i++)s+=c[Math.floor(Math.random()*c.length)];return s};
+async function copyMsg(){try{await navigator.clipboard.writeText(lastMsg);return true}catch(e){return false}}
+$('#frm').addEventListener('submit',async e=>{
+  e.preventDefault();const w=$('#warn');
+  const name=$('#g-name').value.trim(),phone=$('#g-phone').value.trim(),ad=parseInt($('#g-adults').value,10),kd=parseInt($('#g-kids').value||'0',10),g=ad+kd,note=$('#g-note').value.trim().replace(/\s+/g,' ');
+  if(!start||!end){w.textContent=t('eDates');return}
+  const n=Math.round((pd(end)-pd(start))/864e5);
+  if(n<(A.minNights||1)){w.textContent=t('eMin')(A.minNights);return}
+  if(!rangeFree(start,end)){w.textContent=t('eClash');return}
+  if(!name){w.textContent=t('eName');$('#g-name').focus();return}
+  if(!phone){w.textContent=t('ePhone');$('#g-phone').focus();return}
+  if(!(ad>=1&&kd>=0&&ad+kd<=19)){w.textContent=t('eGuests');$('#g-adults').focus();return}
+  const m=T[L].m,c='SV-'+code();
+  lastMsg=[m.hi,`${m.code}: ${c}`,`${m.ci}: ${fmt(start)}`,`${m.co}: ${fmt(end)}`,`${m.n}: ${n}`,`${m.g}: ${ad} ${t('ad')}${kd?', '+kd+' '+t('kd'):''}`,`${m.name}: ${name}`,`${m.ph}: ${phone}`,note?`${m.note}: ${note}`:'',`${m.room}: ${money(roomTotal())}`,extraFee()?`${m.xf}: ${money(extraFee())}`:'',`${m.est}: ${money(total())}`,`${m.dep}: ${money(total()/2)}`,`[${c}|${start}|${end}|${g}]`].filter(Boolean).join('\n');
+  $('#msgbox').textContent=lastMsg;
+  $('#wa').href='https://wa.me/84931537886?text='+encodeURIComponent(lastMsg);
+  {const c=$('#chans');if(L==='vi')c.prepend($('#zalo'));else c.prepend($('#wa'))}
+  const ok=await copyMsg();
+  document.querySelector('[data-t="dp"]').textContent=ok?t('dp'):t('dpNo');
+  $('#frm').style.display='none';$('#done').classList.add('on');$('#done').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+$('#copy').onclick=async()=>{if(await copyMsg()){$('#copy').textContent=t('copied');setTimeout(()=>$('#copy').textContent=t('copy'),1800)}else{const r=document.createRange();r.selectNodeContents($('#msgbox'));const s=getSelection();s.removeAllRanges();s.addRange(r)}};
+$('#again').onclick=()=>{$('#done').classList.remove('on');$('#frm').style.display='';start=end=null;draw()};
+
+applyLang();
+fetch('availability.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{
+  A=a;(a.booked||[]).forEach(([x,y])=>{if(/^\d{4}-\d\d-\d\d$/.test(x)&&/^\d{4}-\d\d-\d\d$/.test(y))for(let d=x;d<y;d=addD(d,1))booked.add(d)});
+  const now=new Date();minM=new Date(now.getFullYear(),now.getMonth(),1);maxM=new Date(now.getFullYear(),now.getMonth()+12,1);view=minM;
+  applyLang();
+}).catch(()=>{$('#upd').textContent=t('fail')});
+}
+</script>
+
+</body>
+</html>
