@@ -1,0 +1,50 @@
+/* Giao diện kế thừa từ app quản lý Sam Villa */
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f4ee,#0d1715);--card:light-dark(#ffffff,#15221f);--ink:light-dark(#18231f,#eef2ef);--mute:light-dark(#5d6b66,#9fb0aa);
+--line:light-dark(#e4ded2,#263632);--sea:#0f4c45;--sea2:light-dark(#d9ebe6,#1d3a35);--acc:#e8673f;--ok:#2f8a5b;--warn:#c98a12;--bad:#c2412d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;color:inherit}
+header{background:var(--sea);color:#fff;padding:22px 16px 0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header .wrap{padding:0}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px}
+.grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.05;margin:0;font-weight:700;letter-spacing:-.02em}
+.sub{opacity:.8;font-size:14px;margin-top:6px}
+header select{width:auto;background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+header select option{color:#18231f}
+nav{display:flex;gap:4px;margin-top:18px;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:500;opacity:.8;min-height:44px}
+nav a.on{background:var(--bg);color:var(--ink);opacity:1}
+main{padding:22px 0 60px}
+h2{font-size:24px;margin:0 0 12px;line-height:1.2}
+h3{font-size:17px;margin:0 0 10px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.btn{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 16px;font-weight:600;min-height:44px;cursor:pointer}
+.btn.g{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.d{background:var(--bad)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn:focus-visible,input:focus-visible,select:focus-visible,nav a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;font-size:16px;width:100%}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-bottom:20px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.kpi b{display:block;font-size:30px;line-height:1.1;margin:4px 0}.kpi span{color:var(--mute);font-size:14px}
+.kpi.hi{background:var(--sea);color:#fff;border-color:var(--sea)}.kpi.hi span{color:#cfe5df}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:start;color:var(--mute);font-weight:500;font-size:13px;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;background:var(--sea2);white-space:nowrap}
+.mute{color:var(--mute)}.note{font-size:13px;color:var(--mute);margin-top:8px}
+.empty{padding:28px;text-align:center;color:var(--mute);background:var(--card);border:1px dashed var(--line);border-radius:14px}
+.banner{background:#fbe7d6;color:#6b2c12;padding:12px 16px;border-radius:12px;margin-bottom:16px}
+.warnline{color:var(--bad);font-size:14px;margin-top:10px;min-height:1em}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.auth{max-width:420px;margin:8vh auto 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
+.auth h1{color:var(--sea);font-size:34px}.auth form{display:grid;gap:12px;margin-top:18px}
+.auth .or{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:13px;margin:6px 0}.auth .or::before,.auth .or::after{content:"";flex:1;border-top:1px solid var(--line)}
+.otp{letter-spacing:8px;font-size:24px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
