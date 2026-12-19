@@ -188,7 +188,7 @@ const t=k=>T[L][k];
 const tr=o=>o?(L==='en'&&o.en)||o.vi||'':'';
 const money=n=>new Intl.NumberFormat('vi-VN').format(Math.round(n))+' ₫';
 const short=n=>n>=1e6?(Math.round(n/1e5)/10).toString().replace('.',L==='vi'?',':'.')+(L==='vi'?'tr':'M'):n>=1e3?Math.round(n/1e3)+'k':'';
-const nightPrice=d=>(A.prices&&A.prices[d])||A.basePrice;
+const nightPrice=d=>{if(A.prices&&A.prices[d])return A.prices[d];const w=pd(d).getDay();return C.weekendPrice&&(w===5||w===6)?C.weekendPrice:A.basePrice};
 const fmt=s=>pd(s).toLocaleDateString(T[L].loc,{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'});
 const rangeFree=(a,b)=>{for(let d=a;d<b;d=addD(d,1))if(booked.has(d))return false;return true};
 const depP=()=>Math.round((C.depositRate??0.5)*100);

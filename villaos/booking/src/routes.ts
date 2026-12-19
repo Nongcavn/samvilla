@@ -126,7 +126,7 @@ app.post("/api/public/v/:slug/requests", async (c) => {
   if (!Number.isInteger(adults) || adults < 1 || !Number.isInteger(children) || children < 0) return err(c, "Số khách không hợp lệ");
   if (conf.maxGuests && adults + children > conf.maxGuests) return err(c, `Tối đa ${conf.maxGuests} khách`);
 
-  const q = quote({ basePrice: villa.base_price, prices: await priceMap(c, villa, ci), standardAdults: conf.standardAdults, standardChildren: conf.standardChildren, extraGuestFee: conf.extraGuestFee, depositRate: conf.depositRate }, ci, co, adults, children);
+  const q = quote({ basePrice: villa.base_price, prices: await priceMap(c, villa, ci), weekendPrice: conf.weekendPrice, standardAdults: conf.standardAdults, standardChildren: conf.standardChildren, extraGuestFee: conf.extraGuestFee, depositRate: conf.depositRate }, ci, co, adults, children);
   const now = new Date();
   const holdUntil = villa.hold_hours > 0 ? new Date(now.getTime() + villa.hold_hours * 3600e3).toISOString() : now.toISOString();
   const prefix = (villa.slug.replace(/[^a-z0-9]/gi, "").slice(0, 3) || "VL").toUpperCase();

@@ -68,17 +68,26 @@ export function findConflicts(list: Occupant[], nowIso?: string): { a: Occupant;
 export type PriceRules = {
   basePrice: number;
   prices?: Record<string, number>;
+  weekendPrice?: number; // giá đêm thứ Sáu và thứ Bảy (nếu có). Giá theo ngày trong prices luôn ưu tiên hơn.
   standardAdults?: number;
   standardChildren?: number;
   extraGuestFee?: number; // VND / khách vượt tiêu chuẩn, tính 1 lần cả kỳ (cách Sam Villa)
   depositRate?: number; // 0.5 = cọc 50%
 };
 
+/** Giá một đêm: giá theo ngày > giá cuối tuần (đêm thứ Sáu, thứ Bảy) > giá gốc. */
+export function nightPrice(rules: Pick<PriceRules, "basePrice" | "prices" | "weekendPrice">, date: string): number {
+  const p = rules.prices?.[date];
+  if (p) return p;
+  const dow = new Date(date + "T12:00:00Z").getUTCDay();
+  return rules.weekendPrice && (dow === 5 || dow === 6) ? rules.weekendPrice : rules.basePrice;
+}
+
 export type Quote = { nights: number; room: number; extraGuests: number; extraFee: number; total: number; deposit: number; perNight: { date: string; price: number }[] };
 
 export function quote(rules: PriceRules, checkIn: string, checkOut: string, adults = 0, children = 0): Quote {
   const perNight: { date: string; price: number }[] = [];
-  for (let d = checkIn; d < checkOut; d = addDays(d, 1)) perNight.push({ date: d, price: rules.prices?.[d] ?? rules.basePrice });
+  for (let d = checkIn; d < checkOut; d = addDays(d, 1)) perNight.push({ date: d, price: nightPrice(rules, d) });
   const room = perNight.reduce((s, n) => s + n.price, 0);
   const extraGuests = Math.max(0, adults - (rules.standardAdults ?? Infinity)) + Math.max(0, children - (rules.standardChildren ?? Infinity));
   const extraFee = extraGuests * (rules.extraGuestFee ?? 0);

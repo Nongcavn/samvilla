@@ -38,6 +38,7 @@ export interface VillaConfig {
   childAgeLimit?: number;
   maxGuests?: number;
   extraGuestFee?: number;
+  weekendPrice?: number; // giá đêm thứ Sáu, thứ Bảy
   depositRate?: number;
   checkInTime?: string;
   checkOutTime?: string;

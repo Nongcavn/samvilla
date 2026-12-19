@@ -50,6 +50,11 @@ describe("lõi lịch", () => {
     const c = { id: "c", source: "airbnb", status: "confirmed", check_in: "2027-01-02", check_out: "2027-01-03" };
     expect(findConflicts([p, c], NOW.toISOString())).toEqual([]);
   });
+  it("giá cuối tuần cho đêm thứ Sáu, thứ Bảy; giá theo ngày ưu tiên hơn", () => {
+    // 2027-03-05 là thứ Sáu
+    const q = quote({ basePrice: 8e6, weekendPrice: 9e6, prices: { "2027-03-06": 12e6 } }, "2027-03-04", "2027-03-08");
+    expect(q.perNight.map((n) => n.price)).toEqual([8e6, 9e6, 12e6, 8e6]);
+  });
   it("gộp khoảng nối nhau", () => {
     expect(mergeRanges([{ start: "2027-01-03", end: "2027-01-05" }, { start: "2027-01-01", end: "2027-01-03" }, { start: "2027-01-07", end: "2027-01-08" }]))
       .toEqual([{ start: "2027-01-01", end: "2027-01-05" }, { start: "2027-01-07", end: "2027-01-08" }]);
